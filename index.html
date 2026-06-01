@@ -1,0 +1,1783 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Smart Growth pulse  - Premium</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --primary-color: #8e44ad;
+            --primary-light: #9b59b6;
+            --primary-dark: #6c5ce7;
+            --secondary-color: #a8a8b3;
+            --success-color: #00b894;
+            --info-color: #00d2d3;
+            --warning-color: #f1c40f;
+            --danger-color: #ff7675;
+            --dark-bg: #1a1a2e;
+            --light-bg: #f0f2f5;
+            --white: #ffffff;
+            --sidebar-width: 260px;
+            --text-dark: #333333;
+            --glass-bg: rgba(255, 255, 255, 0.65);
+            --card-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.05);
+            --sidebar-shadow: 5px 0 15px rgba(0,0,0,0.1);
+            --text-purple: #6f42c1;
+        }
+        * { margin: 0; padding: 0; font-family: 'Poppins', sans-serif; box-sizing: border-box; outline: none; -webkit-font-smoothing: antialiased; }
+        body { background-color: #f8f9fa; color: var(--text-dark); overflow-x: hidden; max-width: 100vw; }
+        html { overflow-x: hidden; }
+        .hidden { display: none !important; }
+        .btn { padding: 12px 24px; border: none; border-radius: 50px; cursor: pointer; font-weight: 500; font-size: 0.9rem; letter-spacing: 0.5px; transition: all 0.3s ease; box-shadow: 0 4px 15px rgba(0,0,0,0.1); display: inline-flex; align-items: center; gap: 8px; }
+        .btn-primary { background: linear-gradient(135deg, var(--primary-color), var(--primary-dark)); color: var(--white); box-shadow: 0 4px 15px rgba(142,66,175,0.3); }
+        .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 8px 25px rgba(142,66,175,0.4); }
+        .btn-success { background-color: var(--success-color); color: white; border-radius: 50px; box-shadow: 0 4px 15px rgba(0,184,132,0.3); }
+        .btn-danger { background-color: var(--danger-color); color: white; border-radius: 50px; box-shadow: 0 4px 15px rgba(255,118,117,0.3); }
+        .btn-sm { padding: 6px 12px; font-size: 0.8rem; }
+        #toast-container { position: fixed; top: 20px; right: 20px; z-index: 2000; }
+        .toast { background: var(--white); color: var(--text-dark); padding: 15px 25px; margin-bottom: 10px; border-radius: 12px; box-shadow: 0 5px 15px rgba(0,0,0,0.1); display: flex; align-items: center; gap: 15px; animation: slideIn 0.3s; border-left: 4px solid var(--primary-color); }
+        @keyframes slideIn { from { transform: translateX(100%); opacity: 0; } to { transform: translateX(0); opacity: 1; } }
+        /* ===== LANDING PAGE — DARK LUXURY MOBILE-FIRST ===== */
+        #landing-page { background: #0a0a12; min-height: 100vh; overflow-x: hidden; font-family: 'Plus Jakarta Sans', 'Poppins', sans-serif; }
+
+        /* Navbar */
+        .lp-nav { position: fixed; top: 0; left: 0; right: 0; z-index: 200; padding: 16px 20px; display: flex; justify-content: space-between; align-items: center; background: rgba(10,10,18,0.7); backdrop-filter: blur(20px); border-bottom: 1px solid rgba(255,255,255,0.06); }
+        .lp-logo { font-size: 1.25rem; font-weight: 700; letter-spacing: 2px; background: linear-gradient(135deg, #c084fc, #818cf8); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; }
+        .lp-nav-btns { display: flex; gap: 10px; }
+        .lp-btn-login { background: transparent; border: 1px solid rgba(192,132,252,0.4); color: #c084fc; padding: 9px 20px; border-radius: 50px; font-size: 0.82rem; font-weight: 600; cursor: pointer; transition: all 0.3s; font-family: 'Poppins', sans-serif; }
+        .lp-btn-login:hover { background: rgba(192,132,252,0.1); }
+        .lp-btn-register { background: linear-gradient(135deg, #8b5cf6, #6366f1); border: none; color: white; padding: 9px 20px; border-radius: 50px; font-size: 0.82rem; font-weight: 600; cursor: pointer; transition: all 0.3s; font-family: 'Poppins', sans-serif; box-shadow: 0 4px 20px rgba(139,92,246,0.4); }
+        .lp-btn-register:hover { transform: translateY(-1px); box-shadow: 0 6px 28px rgba(139,92,246,0.55); }
+
+        /* Hero */
+        .lp-hero { min-height: 100vh; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; padding: 100px 24px 60px; position: relative; overflow: hidden; }
+        .lp-hero-bg { position: absolute; inset: 0; z-index: 0; }
+        .lp-orb1 { position: absolute; width: 380px; height: 380px; border-radius: 50%; background: radial-gradient(circle, rgba(139,92,246,0.35) 0%, transparent 70%); top: -80px; left: -100px; animation: floatOrb 7s ease-in-out infinite; }
+        .lp-orb2 { position: absolute; width: 300px; height: 300px; border-radius: 50%; background: radial-gradient(circle, rgba(99,102,241,0.25) 0%, transparent 70%); bottom: 0; right: -80px; animation: floatOrb 9s ease-in-out infinite reverse; }
+        .lp-orb3 { position: absolute; width: 200px; height: 200px; border-radius: 50%; background: radial-gradient(circle, rgba(192,132,252,0.2) 0%, transparent 70%); top: 50%; left: 50%; transform: translate(-50%,-50%); animation: floatOrb 5s ease-in-out infinite; }
+        .lp-grid-lines { position: absolute; inset: 0; background-image: linear-gradient(rgba(139,92,246,0.06) 1px, transparent 1px), linear-gradient(90deg, rgba(139,92,246,0.06) 1px, transparent 1px); background-size: 40px 40px; }
+        @keyframes floatOrb { 0%,100% { transform: translateY(0) scale(1); } 50% { transform: translateY(-24px) scale(1.05); } }
+        .lp-badge { display: inline-flex; align-items: center; gap: 6px; background: rgba(139,92,246,0.15); border: 1px solid rgba(139,92,246,0.3); color: #c084fc; font-size: 0.72rem; font-weight: 600; padding: 6px 14px; border-radius: 50px; margin-bottom: 22px; letter-spacing: 1px; text-transform: uppercase; position: relative; z-index: 1; animation: fadeUp 0.6s ease both; }
+        .lp-badge-dot { width: 7px; height: 7px; border-radius: 50%; background: #a78bfa; box-shadow: 0 0 8px #a78bfa; animation: pulse 1.5s infinite; }
+        @keyframes pulse { 0%,100%{opacity:1;} 50%{opacity:0.4;} }
+        .lp-hero-title { font-size: clamp(2rem, 8vw, 3.2rem); font-weight: 700; color: #fff; line-height: 1.15; margin-bottom: 16px; position: relative; z-index: 1; animation: fadeUp 0.7s 0.1s ease both; }
+        .lp-hero-title span { background: linear-gradient(135deg, #c084fc, #818cf8, #67e8f9); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; }
+        .lp-hero-sub { font-size: 0.95rem; color: rgba(255,255,255,0.55); max-width: 340px; margin: 0 auto 32px; line-height: 1.7; position: relative; z-index: 1; animation: fadeUp 0.7s 0.2s ease both; }
+        .lp-hero-cta { display: flex; flex-direction: column; gap: 12px; align-items: center; position: relative; z-index: 1; animation: fadeUp 0.7s 0.3s ease both; }
+        .lp-cta-main { background: linear-gradient(135deg, #8b5cf6, #6366f1); color: white; border: none; padding: 15px 36px; border-radius: 50px; font-size: 0.95rem; font-weight: 700; cursor: pointer; letter-spacing: 0.5px; box-shadow: 0 8px 32px rgba(139,92,246,0.5); transition: all 0.3s; font-family: 'Poppins', sans-serif; width: 100%; max-width: 280px; }
+        .lp-cta-main:hover { transform: translateY(-3px); box-shadow: 0 14px 40px rgba(139,92,246,0.65); }
+        .lp-cta-sec { background: transparent; border: 1px solid rgba(255,255,255,0.15); color: rgba(255,255,255,0.7); padding: 14px 36px; border-radius: 50px; font-size: 0.88rem; font-weight: 500; cursor: pointer; font-family: 'Poppins', sans-serif; width: 100%; max-width: 280px; transition: all 0.3s; }
+        .lp-cta-sec:hover { border-color: rgba(192,132,252,0.4); color: #c084fc; }
+        @keyframes fadeUp { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: translateY(0); } }
+
+        /* Scroll indicator */
+        .lp-scroll { position: absolute; bottom: 28px; left: 50%; transform: translateX(-50%); z-index: 1; display: flex; flex-direction: column; align-items: center; gap: 6px; opacity: 0.4; animation: fadeUp 1s 0.8s ease both; }
+        .lp-scroll span { font-size: 0.65rem; color: #fff; letter-spacing: 2px; text-transform: uppercase; }
+        .lp-scroll-line { width: 1px; height: 36px; background: linear-gradient(to bottom, rgba(255,255,255,0.6), transparent); animation: scrollDown 1.5s ease-in-out infinite; }
+        @keyframes scrollDown { 0%{transform:scaleY(0);transform-origin:top;} 50%{transform:scaleY(1);transform-origin:top;} 51%{transform:scaleY(1);transform-origin:bottom;} 100%{transform:scaleY(0);transform-origin:bottom;} }
+
+        /* Stats bar */
+        .lp-stats { background: rgba(255,255,255,0.03); border-top: 1px solid rgba(255,255,255,0.07); border-bottom: 1px solid rgba(255,255,255,0.07); padding: 28px 20px; display: flex; justify-content: space-around; align-items: center; flex-wrap: wrap; gap: 20px; }
+        .lp-stat-item { text-align: center; }
+        .lp-stat-num { font-size: 1.6rem; font-weight: 700; background: linear-gradient(135deg, #c084fc, #818cf8); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; line-height: 1; }
+        .lp-stat-label { font-size: 0.7rem; color: rgba(255,255,255,0.4); margin-top: 4px; letter-spacing: 0.5px; text-transform: uppercase; }
+
+        /* Features */
+        .lp-section { padding: 60px 20px; }
+        .lp-section-tag { font-size: 0.7rem; color: #8b5cf6; text-transform: uppercase; letter-spacing: 2px; font-weight: 600; margin-bottom: 10px; text-align: center; }
+        .lp-section-title { font-size: clamp(1.4rem, 5vw, 2rem); font-weight: 700; color: #fff; text-align: center; margin-bottom: 8px; line-height: 1.25; }
+        .lp-section-sub { font-size: 0.85rem; color: rgba(255,255,255,0.4); text-align: center; margin-bottom: 40px; }
+        .lp-features-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; max-width: 500px; margin: 0 auto; }
+        .lp-feat { background: rgba(255,255,255,0.04); border: 1px solid rgba(255,255,255,0.08); border-radius: 18px; padding: 22px 16px; text-align: center; transition: all 0.3s; }
+        .lp-feat:hover { background: rgba(139,92,246,0.1); border-color: rgba(139,92,246,0.3); transform: translateY(-4px); }
+        .lp-feat-icon { font-size: 1.6rem; margin-bottom: 10px; display: block; }
+        .lp-feat-title { font-size: 0.85rem; font-weight: 600; color: #e2e8f0; margin-bottom: 4px; }
+        .lp-feat-desc { font-size: 0.72rem; color: rgba(255,255,255,0.35); line-height: 1.5; }
+
+        /* Steps */
+        .lp-steps { display: flex; flex-direction: column; gap: 16px; max-width: 420px; margin: 0 auto; }
+        .lp-step { display: flex; gap: 16px; align-items: flex-start; }
+        .lp-step-num { min-width: 40px; height: 40px; border-radius: 50%; background: linear-gradient(135deg, #8b5cf6, #6366f1); display: flex; align-items: center; justify-content: center; font-weight: 700; font-size: 0.85rem; color: white; box-shadow: 0 4px 14px rgba(139,92,246,0.4); flex-shrink: 0; }
+        .lp-step-content h4 { font-size: 0.9rem; font-weight: 600; color: #e2e8f0; margin-bottom: 4px; }
+        .lp-step-content p { font-size: 0.75rem; color: rgba(255,255,255,0.4); line-height: 1.5; }
+        .lp-step-line { width: 1px; height: 20px; background: linear-gradient(to bottom, rgba(139,92,246,0.5), transparent); margin-left: 20px; }
+
+        /* Packages preview */
+        .lp-packages { display: flex; flex-direction: column; gap: 14px; max-width: 420px; margin: 0 auto; }
+        .lp-pkg-card { background: rgba(255,255,255,0.04); border: 1px solid rgba(255,255,255,0.08); border-radius: 20px; padding: 20px; display: flex; align-items: center; gap: 16px; transition: all 0.3s; }
+        .lp-pkg-card:hover { border-color: rgba(139,92,246,0.4); background: rgba(139,92,246,0.08); }
+        .lp-pkg-card.popular { border-color: rgba(139,92,246,0.5); background: rgba(139,92,246,0.1); }
+        .lp-pkg-icon { width: 50px; height: 50px; border-radius: 14px; display: flex; align-items: center; justify-content: center; font-size: 1.4rem; flex-shrink: 0; }
+        .lp-pkg-info { flex: 1; }
+        .lp-pkg-name { font-size: 0.9rem; font-weight: 600; color: #e2e8f0; }
+        .lp-pkg-desc { font-size: 0.72rem; color: rgba(255,255,255,0.35); margin-top: 3px; }
+        .lp-pkg-right { text-align: right; }
+        .lp-pkg-commission { font-size: 0.7rem; color: #34d399; font-weight: 600; background: rgba(52,211,153,0.12); padding: 3px 8px; border-radius: 20px; }
+
+        /* Testimonial */
+        .lp-testimonials { display: flex; flex-direction: column; gap: 14px; max-width: 420px; margin: 0 auto; }
+        .lp-testi { background: rgba(255,255,255,0.04); border: 1px solid rgba(255,255,255,0.07); border-radius: 18px; padding: 20px; }
+        .lp-testi-text { font-size: 0.82rem; color: rgba(255,255,255,0.65); line-height: 1.7; margin-bottom: 14px; font-style: italic; }
+        .lp-testi-user { display: flex; align-items: center; gap: 10px; }
+        .lp-testi-avatar { width: 36px; height: 36px; border-radius: 50%; background: linear-gradient(135deg, #8b5cf6, #6366f1); display: flex; align-items: center; justify-content: center; font-size: 0.8rem; font-weight: 700; color: white; }
+        .lp-testi-name { font-size: 0.82rem; font-weight: 600; color: #e2e8f0; }
+        .lp-testi-earn { font-size: 0.7rem; color: #34d399; }
+        .lp-stars { color: #f59e0b; font-size: 0.75rem; margin-top: 2px; }
+
+        /* CTA Section */
+        .lp-cta-section { padding: 60px 24px; text-align: center; background: radial-gradient(ellipse at center, rgba(139,92,246,0.18) 0%, transparent 70%); }
+        .lp-cta-box { max-width: 360px; margin: 0 auto; }
+        .lp-cta-section h2 { font-size: 1.6rem; font-weight: 700; color: #fff; margin-bottom: 10px; }
+        .lp-cta-section p { font-size: 0.85rem; color: rgba(255,255,255,0.45); margin-bottom: 28px; line-height: 1.6; }
+
+        /* Footer */
+        .lp-footer { padding: 24px 20px; border-top: 1px solid rgba(255,255,255,0.06); text-align: center; }
+        .lp-footer p { font-size: 0.72rem; color: rgba(255,255,255,0.2); }
+        .lp-footer span { color: #8b5cf6; }
+
+        /* Divider */
+        .lp-divider { height: 1px; background: linear-gradient(to right, transparent, rgba(139,92,246,0.3), transparent); margin: 0 20px; }
+
+        @media (max-width: 768px) {
+            .menu-btn { display: block !important; }
+            .sidebar { transform: translateX(-100%) !important; }
+            .sidebar.open { transform: translateX(0) !important; }
+            .close-sidebar-btn { display: block !important; }
+            .main-content { margin-left: 0 !important; width: 100% !important; padding: 15px !important; }
+            .profile-hero { flex-direction: column; text-align: center; }
+            .dashboard-wrapper { overflow-x: hidden; width: 100vw; max-width: 100%; }
+            .revenue-section { padding: 0 10px 15px 10px !important; }
+            .dash-top-bar { padding: 12px 15px !important; }
+        }
+        /* Auth */
+        .auth-container { min-height: 100vh; display: flex; align-items: center; justify-content: center; background: linear-gradient(135deg, var(--primary-color), #501b8c); padding: 20px; }
+        .auth-box { background: var(--white); padding: 40px; border-radius: 20px; box-shadow: 0 20px 60px rgba(0,0,0,0.2); width: 100%; max-width: 440px; }
+        .auth-box h2 { text-align: center; color: var(--primary-color); margin-bottom: 25px; font-weight: 700; }
+        .switch-auth { text-align: center; margin-top: 20px; color: #777; font-size: 0.9rem; }
+        .switch-auth a { cursor: pointer; color: var(--primary-color); font-weight: 600; }
+        .btn-block { width: 100%; justify-content: center; margin-top: 10px; }
+        /* Layout */
+        .dashboard-wrapper { display: flex; min-height: 100vh; }
+        .sidebar { width: var(--sidebar-width); background: linear-gradient(180deg, var(--dark-bg), #252540); color: var(--white); display: flex; flex-direction: column; position: fixed; height: 100vh; left: 0; top: 0; transition: 0.3s; box-shadow: var(--sidebar-shadow); z-index: 1000; }
+        .sidebar-brand { padding: 25px; font-size: 1.2rem; font-weight: 600; text-align: center; border-bottom: 1px solid rgba(255,255,255,0.1); background: rgba(255,255,255,0.05); }
+        .sidebar-menu { list-style: none; padding: 20px 0; overflow-y: auto; }
+        .sidebar-menu li { padding: 16px 25px; cursor: pointer; transition: 0.3s; display: flex; align-items: center; gap: 12px; color: rgba(255,255,255,0.7); }
+        .sidebar-menu li:hover { background-color: rgba(255,255,255,0.05); color: var(--white); padding-left: 30px; }
+        .sidebar-menu li.active { background: linear-gradient(90deg, var(--primary-color), var(--primary-dark)); color: var(--white); border-radius: 12px 25px 25px 12px; box-shadow: 0 4px 10px rgba(0,0,0,0.1); font-weight: 500; }
+        .logout-btn { margin-top: auto; margin-bottom: 25px; background-color: var(--danger-color); color: var(--white); border-radius: 12px 25px 25px 12px; transition: 0.3s; border: none; }
+        .close-sidebar-btn { position: absolute; top: 20px; right: 20px; background: none; border: none; color: white; font-size: 24px; cursor: pointer; display: none; }
+        .main-content { margin-left: var(--sidebar-width); flex: 1; padding: 30px; width: calc(100% - var(--sidebar-width)); background: var(--light-bg); transition: 0.3s; overflow-y: auto; }
+        .dash-top-bar { background: var(--glass-bg); padding: 15px 40px; display: flex; justify-content: space-between; align-items: center; box-shadow: var(--card-shadow); position: sticky; top: 0; z-index: 50; border-radius: 0 0 16px 16px; backdrop-filter: blur(10px); }
+        .brand-area h2 { color: var(--primary-color); font-size: 1.5rem; font-weight: 600; letter-spacing: 1px; }
+        .top-user-info { font-weight: 500; color: var(--text-dark); display: flex; align-items: center; gap: 12px; background: rgba(142,68,175,0.1); padding: 8px 15px; border-radius: 30px; }
+        .menu-btn { font-size: 24px; background: none; border: none; color: var(--text-dark); cursor: pointer; display: none; margin-right: 15px; }
+        .card { background: var(--glass-bg); border: 1px solid rgba(255,255,255,0.3); border-radius: 20px; padding: 30px; box-shadow: var(--card-shadow); transition: all 0.3s ease; position: relative; overflow: hidden; }
+        .card::before { content: ''; position: absolute; top: 0; left: 0; width: 100%; height: 5px; background: linear-gradient(90deg, var(--primary-color), var(--info-color)); }
+        .card:hover { transform: translateY(-5px); box-shadow: 0 12px 40px rgba(0,0,0,0.08); }
+        .profile-hero { margin: 25px; display: flex; align-items: center; gap: 20px; background: var(--glass-bg); padding: 30px; border-radius: 20px; }
+        .profile-avatar { width: 100px; height: 100px; border-radius: 50%; object-fit: cover; border: 3px solid var(--white); box-shadow: 0 8px 16px rgba(0,0,0,0.1); }
+        .profile-details h3 { font-size: 1.6rem; margin-bottom: 5px; }
+        .package-badge { background: linear-gradient(90deg, var(--warning-color), #ff9f43); color: #fff; padding: 5px 15px; border-radius: 20px; font-size: 0.85rem; font-weight: 600; box-shadow: 0 4px 10px rgba(0,0,0,0.2); display: inline-block; }
+        .revenue-section { padding: 0 25px 25px 25px; display: grid; grid-template-columns: repeat(auto-fit, minmax(260px,1fr)); gap: 25px; margin-top: 20px; }
+        .rev-card { background: var(--white); padding: 30px; border-radius: 20px; box-shadow: var(--card-shadow); display: flex; align-items: center; justify-content: space-between; }
+        .rev-info h4 { color: var(--primary-color); font-size: 0.8rem; text-transform: uppercase; margin-bottom: 5px; letter-spacing: 0.5px; }
+        .rev-amount { font-size: 2rem; font-weight: 700; color: var(--text-dark); letter-spacing: -0.5px; }
+        .rev-icon { width: 60px; height: 60px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 1.8rem; color: var(--white); background: linear-gradient(135deg, var(--primary-color), var(--primary-light)); box-shadow: 0 4px 10px rgba(0,0,0,0.2); }
+        .tab-content { padding: 25px; }
+        .data-table-container { background: var(--white); padding: 20px; border-radius: 20px; box-shadow: var(--card-shadow); overflow-x: auto; }
+        table { width: 100%; border-collapse: collapse; margin-top: 10px; }
+        th, td { padding: 16px; text-align: left; border-bottom: 1px solid #e3e6f0; }
+        th { background-color: rgba(111,66,193,0.05); color: var(--primary-color); font-weight: 600; }
+        .dash-form { background: var(--glass-bg); padding: 30px; border-radius: 20px; max-width: 500px; }
+        .form-group { margin-bottom: 20px; }
+        .form-group label { display: block; margin-bottom: 8px; font-weight: 500; }
+        .form-group input, .form-group select, .form-group textarea, .dash-form input, .dash-form select, .dash-form textarea { width: 100%; padding: 12px; border: 1px solid rgba(142,68,175,0.2); border-radius: 10px; background: rgba(255,255,255,0.5); font-family: 'Poppins', sans-serif; margin-bottom: 10px; }
+        .pkg-select-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(160px,1fr)); gap: 20px; margin-bottom: 20px; }
+        .pkg-select-card { background: var(--white); border-radius: 20px; padding: 15px; text-align: center; cursor: pointer; transition: 0.3s; box-shadow: 0 4px 6px rgba(0,0,0,0.05); border: 2px solid transparent; }
+        .pkg-select-card:hover, .pkg-select-card.selected { transform: translateY(-5px); border-color: var(--primary-color); box-shadow: 0 10px 20px rgba(142,68,175,0.2); }
+        .pkg-thumb { width: 100%; height: 120px; object-fit: cover; border-radius: 10px; margin-bottom: 10px; }
+        .pkg-price { font-size: 1.4rem; font-weight: 700; color: var(--primary-color); }
+        .modal { display: none; position: fixed; z-index: 3000; left: 0; top: 0; width: 100%; height: 100%; background-color: rgba(0,0,0,0.8); align-items: center; justify-content: center; }
+        .modal-content { background-color: #fff; padding: 20px; border-radius: 20px; max-width: 90%; text-align: center; position: relative; animation: zoomIn 0.2s; }
+        @keyframes zoomIn { from { transform: scale(0.9); opacity: 0; } to { transform: scale(1); opacity: 1; } }
+        .modal-img { max-width: 100%; max-height: 80vh; border-radius: 10px; }
+        .close-modal { position: absolute; top: 10px; right: 15px; color: #aaa; font-size: 28px; font-weight: bold; cursor: pointer; transition: 0.2s; }
+        .close-modal:hover { color: black; transform: rotate(90deg); }
+        @media (max-width: 768px) {
+            /* landing page responsive handled above */
+        }
+    </style>
+</head>
+<body>
+
+<div id="toast-container"></div>
+
+<!-- Image Modal -->
+<div id="imgModal" class="modal">
+    <div class="modal-content">
+        <span class="close-modal" onclick="closeModal()">&times;</span>
+        <img id="modalImg" class="modal-img" src="">
+    </div>
+</div>
+
+<!-- 1. LANDING PAGE -->
+<div id="landing-page">
+
+    <!-- Navbar -->
+    <nav class="lp-nav">
+        <div class="lp-logo">SMART GROWTH pulse </div>
+        <div class="lp-nav-btns">
+            <button class="lp-btn-login" onclick="showAuth('login')">Login</button>
+            <button class="lp-btn-register" onclick="showAuth('register')">Join Now</button>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="lp-hero">
+        <div class="lp-hero-bg">
+            <div class="lp-grid-lines"></div>
+            <div class="lp-orb1"></div>
+            <div class="lp-orb2"></div>
+            <div class="lp-orb3"></div>
+        </div>
+        <div class="lp-badge"><span class="lp-badge-dot"></span>  world's #1 Affiliate Platform</div>
+        <h1 class="lp-hero-title">Apni Income<br><span>Smart Grow</span> Karo</h1>
+        <p class="lp-hero-sub">Learn high-income digital skills, access premium courses,
+        build your affiliate network, and create multiple online
+        income streams from anywhere. kamao.</p>
+        <div class="lp-hero-cta">
+            <button class="lp-cta-main" onclick="showAuth('register')">🚀 Abhi Start Karo —  Join</button>
+            <button class="lp-cta-sec" onclick="showAuth('login')">Pehle se account hai? Login karo</button>
+        </div>
+        <div class="lp-scroll">
+            <span>Scroll</span>
+            <div class="lp-scroll-line"></div>
+        </div>
+    </section>
+
+    <!-- Stats -->
+    <div class="lp-stats">
+        <div class="lp-stat-item">
+            <div class="lp-stat-num">10,000+</div>
+            <div class="lp-stat-label">Active Members</div>
+        </div>
+        <div class="lp-stat-item">
+            <div class="lp-stat-num">₹50L+</div>
+            <div class="lp-stat-label">Commission Paid</div>
+        </div>
+        <div class="lp-stat-item">
+            <div class="lp-stat-num">98%</div>
+            <div class="lp-stat-label">Max Commission</div>
+        </div>
+        <div class="lp-stat-item">
+            <div class="lp-stat-num">24/7</div>
+            <div class="lp-stat-label">Support</div>
+        </div>
+    </div>
+
+    <div class="lp-divider"></div>
+
+    <!-- Features -->
+    <section class="lp-section">
+        <div class="lp-section-tag">Platform Features</div>
+        <h2 class="lp-section-title">Kyun Choose Karo<br>Smart Growthhh?</h2>
+        <p class="lp-section-sub">Sab kuch ek jagah — earn, grow, withdraw</p>
+        <div class="lp-features-grid">
+            <div class="lp-feat">
+                <span class="lp-feat-icon">💸</span>
+                <div class="lp-feat-title">Instant Commission</div>
+                <div class="lp-feat-desc">Har referral sale par turant balance add hota hai</div>
+            </div>
+            <div class="lp-feat">
+                <span class="lp-feat-icon">🔥</span>
+                <div class="lp-feat-title">digital product </div>
+                <div class="lp-feat-desc">har package mein kuchh important jise se  aap Sikh kar paisa kamao </div>
+            </div>
+            <div class="lp-feat">
+                <span class="lp-feat-icon">📊</span>
+                <div class="lp-feat-title">Live Dashboard</div>
+                <div class="lp-feat-desc">Apni team, earnings aur orders real-time dekho</div>
+            </div>
+            <div class="lp-feat">
+                <span class="lp-feat-icon">🏆</span>
+                <div class="lp-feat-title">Leaderboard</div>
+                <div class="lp-feat-desc">Top earners mein apna naam show karo</div>
+            </div>
+            <div class="lp-feat">
+                <span class="lp-feat-icon">💳</span>
+                <div class="lp-feat-title">QR Payment</div>
+                <div class="lp-feat-desc">JazzCash / EasyPaisa se easy payment</div>
+            </div>
+            <div class="lp-feat">
+                <span class="lp-feat-icon">🔒</span>
+                <div class="lp-feat-title">Secure Platform</div>
+                <div class="lp-feat-desc">Aapka data aur paise 100% safe hain</div>
+            </div>
+        </div>
+    </section>
+
+    <div class="lp-divider"></div>
+
+    <!-- How it Works -->
+    <section class="lp-section">
+        <div class="lp-section-tag">How It Works</div>
+        <h2 class="lp-section-title">3 Steps Mein<br>Earning Shuru</h2>
+        <p class="lp-section-sub">Simple process — koi technical knowledge nahi chahiye</p>
+        <div class="lp-steps">
+            <div class="lp-step">
+                <div class="lp-step-num">1</div>
+                <div class="lp-step-content">
+                    <h4>Register & Package Select Karo</h4>
+                    <p>Apna account banao, apni pasand ka package choose karo aur QR se payment karo</p>
+                </div>
+            </div>
+            <div class="lp-step-line"></div>
+            <div class="lp-step">
+                <div class="lp-step-num">2</div>
+                <div class="lp-step-content">
+                    <h4> skills sikho </h4>
+                    <p>in package mein Hai skills ji aap  earning skteho </p>
+                </div>
+            </div>
+            <div class="lp-step-line"></div>
+            <div class="lp-step">
+                <div class="lp-step-num">3</div>
+                <div class="lp-step-content">
+                    <h4>Commission Kamao & Withdraw Karo</h4>
+                    <p>Jab bhi koi aapki link se join kare, commission seedha aapke wallet mein aata hai</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <div class="lp-divider"></div>
+
+    <!-- Packages Preview -->
+    <section class="lp-section">
+        <div class="lp-section-tag">Our Packages</div>
+        <h2 class="lp-section-title">Apna Plan Chunno</h2>
+        <p class="lp-section-sub">Jitna bada package, utna zyada commission</p>
+        <div class="lp-packages" id="lp-packages-list">
+            <div style="text-align:center; color:rgba(255,255,255,0.4); padding:30px; font-size:0.9rem;">Loading packages...</div>
+        </div>
+        <div style="text-align:center; margin-top:24px;">
+            <button class="lp-cta-main" onclick="showAuth('register')" style="display:inline-block; width:auto; padding:13px 32px;">Abhi Join Karo →</button>
+        </div>
+    </section>
+
+    <div class="lp-divider"></div>
+
+    <!-- Testimonials -->
+    <section class="lp-section">
+        <div class="lp-section-tag">Success Stories</div>
+        <h2 class="lp-section-title">Hamare Members<br>Kya Kehte Hain?</h2>
+        <div class="lp-testimonials">
+            <div class="lp-testi">
+                <div class="lp-testi-text">"Main sirf 2 mahine mein ₹18,000 kamaya. Affiliate link WhatsApp groups mein share ki aur team bana di. Sach mein best platform hai!"</div>
+                <div class="lp-testi-user">
+                    <div class="lp-testi-avatar">AK</div>
+                    <div>
+                        <div class="lp-testi-name">Ahmed Khan</div>
+                        <div class="lp-testi-earn">₹18,000+ Earned</div>
+                        <div class="lp-stars">★★★★★</div>
+                    </div>
+                </div>
+            </div>
+            <div class="lp-testi">
+                <div class="lp-testi-text">"Ghar baith ke part-time kaam karta hun aur mahine mein acchi income ho rahi hai. Withdrawal bhi bohot fast hai. Highly recommended!"</div>
+                <div class="lp-testi-user">
+                    <div class="lp-testi-avatar" style="background:linear-gradient(135deg,#06b6d4,#3b82f6);">SR</div>
+                    <div>
+                        <div class="lp-testi-name">Sara Riaz</div>
+                        <div class="lp-testi-earn">₹12,500+ Earned</div>
+                        <div class="lp-stars">★★★★★</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Final CTA -->
+    <section class="lp-cta-section">
+        <div class="lp-cta-box">
+            <h2>Abhi Join Karo,<br>Kal Ki Fikar Khatam</h2>
+            <p>Hazaron log pehle se earn kar rahe hain. Aap bhi start karo aaj hi — registration free hai!</p>
+            <button class="lp-cta-main" onclick="showAuth('register')" style="display:block; width:100%; margin-bottom:12px;">🚀 Free Register Karo</button>
+            <button class="lp-cta-sec" onclick="showAuth('login')" style="display:block; width:100%;">Login karo</button>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <div class="lp-footer">
+        <p>© 2024 <span>Smart Growthhh</span>. All rights reserved. | Pakistan's Premium Affiliate Platform</p>
+    </div>
+
+</div>
+
+<!-- 2. AUTH PAGE -->
+<div id="auth-page" class="hidden auth-container">
+    <!-- Login Form -->
+    <div id="login-form" class="auth-box">
+        <h2>Welcome Back</h2>
+        <div class="form-group"><label>Email / Mobile</label><input type="text" id="login-id" placeholder="Enter email or mobile"></div>
+        <div class="form-group"><label>Password</label><input type="password" id="login-pass" placeholder="Enter password"></div>
+        <button class="btn btn-primary btn-block" onclick="handleLogin()">Login</button>
+        <div class="switch-auth">New User? <a onclick="toggleAuth('register')">Register</a></div>
+        <div style="text-align:center; margin-top:15px;"><a onclick="showPage('landing-page')" style="color:gray; cursor:pointer; font-size:0.85rem;">← Back Home</a></div>
+    </div>
+
+    <!-- Register Form -->
+    <div id="register-form" class="auth-box hidden">
+        <!-- Step 1 -->
+        <div id="reg-step-1">
+            <h2>Create Account</h2>
+            <div class="form-group"><label>Full Name</label><input type="text" id="reg-name" placeholder="Enter your name"></div>
+            <div class="form-group"><label>Email</label><input type="email" id="reg-email" placeholder="Enter email"></div>
+            <div class="form-group"><label>Mobile</label><input type="tel" id="reg-mobile" placeholder="Enter mobile number"></div>
+            <div class="form-group"><label>Password</label><input type="password" id="reg-pass" placeholder="Create password"></div>
+            <div class="form-group"><label>Referral Code (Optional)</label><input type="text" id="reg-ref" placeholder="Enter referral code"></div>
+            <button class="btn btn-primary btn-block" onclick="goToRegStep2()">Next: Select Package →</button>
+            <div class="switch-auth">Already have account? <a onclick="toggleAuth('login')">Login</a></div>
+        </div>
+        <!-- Step 2 -->
+        <div id="reg-step-2" class="hidden">
+            <h2>Select Package</h2>
+            <p style="margin-bottom:10px; font-size:0.9rem; color:#777;">Choose your starting plan:</p>
+            <div class="pkg-select-grid" id="reg-pkg-list"></div>
+            <button class="btn btn-block" onclick="goToRegStep1()" style="background:#eee; color:#333; margin-top:10px;">← Back</button>
+        </div>
+        <!-- Step 3 -->
+        <div id="reg-step-3" class="hidden">
+            <h2>Payment & Verification</h2>
+            <p style="margin-bottom:15px;">Selected: <strong id="pay-pkg-name" style="color:var(--primary-color)"></strong> - ₹<span id="pay-pkg-price"></span></p>
+            <!-- QR Payment Box -->
+            <div id="reg-qr-payment-box" style="background:linear-gradient(135deg,rgba(142,68,173,0.08),rgba(108,92,231,0.08)); border:1px solid rgba(142,68,173,0.2); border-radius:16px; padding:20px; text-align:center; margin-bottom:18px;">
+                <div style="font-size:0.85rem; font-weight:600; color:var(--primary-color); margin-bottom:10px;" id="reg-pay-method-label">Payment Method</div>
+                <div style="width:140px; height:140px; margin:0 auto 10px; border-radius:10px; overflow:hidden; background:white; display:flex; align-items:center; justify-content:center; border:1px solid #eee;">
+                    <i class="fas fa-qrcode" style="font-size:64px; color:#ddd;" id="reg-qr-icon"></i>
+                    <img id="reg-qr-img" src="" style="display:none; max-width:100%; max-height:100%; object-fit:contain;" alt="Payment QR">
+                </div>
+                <div id="reg-qr-number" style="font-size:0.9rem; font-weight:600; color:#333;"></div>
+                <div id="reg-qr-holder" style="font-size:0.8rem; color:#888; margin-bottom:8px;"></div>
+                <div id="reg-qr-instructions" style="font-size:0.8rem; color:#666; text-align:left; background:rgba(255,255,255,0.6); border-radius:8px; padding:10px; line-height:1.7; white-space:pre-line;"></div>
+            </div>
+            <div class="form-group">
+                <label>Payment Method</label>
+                <select id="pay-method"><option>UPI</option><option>Bank Transfer</option></select>
+            </div>
+            <div class="form-group">
+                <label>Transaction ID (UTR)</label>
+                <input type="text" id="pay-utr" placeholder="e.g. 1234567890">
+            </div>
+            <div class="form-group">
+                <label>Upload Payment Screenshot</label>
+                <input type="file" id="pay-screenshot" accept="image/*">
+                <small style="color:var(--danger-color); font-weight:500;">*Required for verification</small>
+            </div>
+            <button class="btn btn-primary btn-block" onclick="completeRegistration()">✔ Pay & Register</button>
+            <button class="btn btn-block" onclick="goToRegStep2()" style="background:#eee; color:#333; margin-top:5px;">← Back</button>
+        </div>
+    </div>
+</div>
+
+<!-- 3. USER DASHBOARD -->
+<div id="user-dashboard" class="hidden dashboard-wrapper">
+    <aside class="sidebar" id="user-sidebar">
+        <button class="close-sidebar-btn" onclick="toggleSidebar('user-sidebar')">✕</button>
+        <div class="sidebar-brand">MENU</div>
+        <ul class="sidebar-menu">
+            <li onclick="switchTab('user-home')" class="active" id="tab-user-home"><i class="fa-solid fa-house"></i> Dashboard</li>
+            <li onclick="switchTab('user-orders')" id="tab-user-orders"><i class="fa-solid fa-list-check"></i> My Orders</li>
+            <li onclick="switchTab('user-team')" id="tab-user-team"><i class="fa-solid fa-users"></i> My Team</li>
+            <li onclick="switchTab('user-earnings')" id="tab-user-earnings"><i class="fa-solid fa-wallet"></i> Earnings History</li>
+            <li onclick="switchTab('user-leaderboard')" id="tab-user-leaderboard"><i class="fa-solid fa-trophy"></i> Leaderboard</li>
+            <li onclick="switchTab('user-packages')" id="tab-user-packages"><i class="fa-solid fa-cubes"></i> Upgrade Package</li>
+            <li onclick="switchTab('user-withdraw')" id="tab-user-withdraw"><i class="fa-solid fa-money-bill-wave"></i> Withdraw</li>
+            <li onclick="switchTab('user-profile')" id="tab-user-profile"><i class="fa-solid fa-user-gear"></i> Profile Settings</li>
+            <li onclick="switchTab('user-support')" id="tab-user-support"><i class="fa-solid fa-headset"></i> Customer Service</li>
+            <li onclick="logout()" class="logout-btn"><i class="fa-solid fa-right-from-bracket"></i> Logout</li>
+        </ul>
+    </aside>
+    <main class="main-content">
+        <div class="dash-top-bar">
+            <div style="display:flex; align-items:center;">
+                <button class="menu-btn" onclick="toggleSidebar('user-sidebar')">☰</button>
+                <div class="brand-area">
+                    <h2>SMART GROWTHHH</h2>
+                    <span style="font-size:0.75rem; color:#aaa;">YOUR GROWTH, OUR MISSION</span>
+                </div>
+            </div>
+            <div class="top-user-info"><span id="header-username">User!</span> 👤</div>
+        </div>
+
+        <!-- Home -->
+        <div id="user-home" class="tab-content" style="padding:0; background:#f0f2f5; min-height:100vh;">
+
+            <!-- Profile Card -->
+            <div style="background:linear-gradient(135deg,#0f0c29,#302b63,#24243e); padding:28px 20px 24px; position:relative; overflow:hidden;">
+                <div style="position:absolute;top:-40px;right:-40px;width:160px;height:160px;border-radius:50%;background:rgba(255,255,255,0.04);"></div>
+                <div style="position:absolute;bottom:-60px;left:-30px;width:200px;height:200px;border-radius:50%;background:rgba(255,255,255,0.03);"></div>
+                <div style="display:flex;align-items:center;gap:16px;position:relative;z-index:1;">
+                    <div style="position:relative;">
+                        <img id="dash-avatar" src="https://picsum.photos/seed/default/100/100" style="width:72px;height:72px;border-radius:50%;object-fit:cover;border:3px solid rgba(255,255,255,0.3);box-shadow:0 4px 15px rgba(0,0,0,0.3);" onerror="this.src='https://picsum.photos/seed/default/100'">
+                        <div style="position:absolute;bottom:2px;right:2px;width:14px;height:14px;background:#25D366;border-radius:50%;border:2px solid white;"></div>
+                    </div>
+                    <div style="flex:1;">
+                        <h3 id="profile-name" style="color:white;font-size:1.2rem;font-weight:700;margin-bottom:6px;">Loading...</h3>
+                        <span id="profile-package" style="background:linear-gradient(135deg,#8b5cf6,#6366f1);color:white;padding:4px 14px;border-radius:20px;font-size:0.75rem;font-weight:600;">Basic</span>
+                    </div>
+                    <div style="text-align:right;">
+                        <div style="color:rgba(255,255,255,0.5);font-size:0.65rem;letter-spacing:1px;text-transform:uppercase;margin-bottom:4px;">Ref Code</div>
+                        <div style="display:flex;align-items:center;gap:6px;">
+                            <input type="text" id="my-ref-code" readonly style="background:rgba(255,255,255,0.1);border:1px solid rgba(255,255,255,0.2);color:white;padding:5px 8px;border-radius:8px;font-size:0.72rem;width:90px;text-align:center;font-family:monospace;">
+                            <button onclick="copyRef()" style="background:rgba(255,255,255,0.15);border:none;color:white;width:28px;height:28px;border-radius:8px;cursor:pointer;font-size:0.75rem;"><i class="fas fa-copy"></i></button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Revenue Cards -->
+            <div style="padding:16px 14px 8px;">
+
+                <!-- Today's Revenue -->
+                <div style="background:linear-gradient(135deg,#1a1a6e,#3d3dbe,#6a5acd);border-radius:20px;padding:20px 22px;display:flex;align-items:center;justify-content:space-between;margin-bottom:12px;box-shadow:0 6px 24px rgba(58,58,180,0.35);">
+                    <div>
+                        <div style="color:rgba(255,255,255,0.55);font-size:0.75rem;letter-spacing:0.5px;margin-bottom:6px;">Today's Revenue</div>
+                        <div style="color:white;font-size:2rem;font-weight:700;letter-spacing:-0.5px;">₹<span id="today-rev">0</span> /-</div>
+                    </div>
+                    <div style="width:52px;height:52px;background:white;border-radius:14px;display:flex;align-items:center;justify-content:center;font-size:1.5rem;box-shadow:0 4px 12px rgba(0,0,0,0.2);">📈</div>
+                </div>
+
+                <!-- 7 Days Revenue -->
+                <div style="background:linear-gradient(135deg,#3d1a8e,#7b3dbe,#a05acd);border-radius:20px;padding:20px 22px;display:flex;align-items:center;justify-content:space-between;margin-bottom:12px;box-shadow:0 6px 24px rgba(120,58,180,0.35);">
+                    <div>
+                        <div style="color:rgba(255,255,255,0.55);font-size:0.75rem;letter-spacing:0.5px;margin-bottom:6px;">7 Days Revenue</div>
+                        <div style="color:white;font-size:2rem;font-weight:700;letter-spacing:-0.5px;">₹<span id="week-rev">0</span> /-</div>
+                    </div>
+                    <div style="width:52px;height:52px;background:white;border-radius:14px;display:flex;align-items:center;justify-content:center;font-size:1.5rem;box-shadow:0 4px 12px rgba(0,0,0,0.2);">📊</div>
+                </div>
+
+                <!-- 30 Days Revenue -->
+                <div style="background:linear-gradient(135deg,#6e1a5a,#be3d9b,#cd5ab4);border-radius:20px;padding:20px 22px;display:flex;align-items:center;justify-content:space-between;margin-bottom:12px;box-shadow:0 6px 24px rgba(180,58,150,0.35);">
+                    <div>
+                        <div style="color:rgba(255,255,255,0.55);font-size:0.75rem;letter-spacing:0.5px;margin-bottom:6px;">30 Days Revenue</div>
+                        <div style="color:white;font-size:2rem;font-weight:700;letter-spacing:-0.5px;">₹<span id="month-rev">0</span> /-</div>
+                    </div>
+                    <div style="width:52px;height:52px;background:white;border-radius:14px;display:flex;align-items:center;justify-content:center;font-size:1.5rem;box-shadow:0 4px 12px rgba(0,0,0,0.2);">🏆</div>
+                </div>
+
+                <!-- All Time / Total Earnings -->
+                <div style="background:linear-gradient(135deg,#6e3a1a,#be7a3d,#e8a45a);border-radius:20px;padding:20px 22px;display:flex;align-items:center;justify-content:space-between;margin-bottom:12px;box-shadow:0 6px 24px rgba(180,120,58,0.35);">
+                    <div>
+                        <div style="color:rgba(255,255,255,0.55);font-size:0.75rem;letter-spacing:0.5px;margin-bottom:6px;">All Time Earnings</div>
+                        <div style="color:white;font-size:2rem;font-weight:700;letter-spacing:-0.5px;">₹<span id="total-earnings">0</span> /-</div>
+                    </div>
+                    <div style="width:52px;height:52px;background:white;border-radius:14px;display:flex;align-items:center;justify-content:center;font-size:1.5rem;box-shadow:0 4px 12px rgba(0,0,0,0.2);">🚀</div>
+                </div>
+
+                <!-- Team / Referrals quick stat row -->
+                <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:12px;">
+                    <div style="background:linear-gradient(135deg,#1a3a6e,#3d6ebe);border-radius:18px;padding:18px;text-align:center;box-shadow:0 4px 16px rgba(58,100,180,0.3);">
+                        <div style="color:rgba(255,255,255,0.55);font-size:0.7rem;margin-bottom:6px;">My Team</div>
+                        <div style="color:white;font-size:1.6rem;font-weight:700;" id="ref-count">0</div>
+                        <div style="font-size:1.2rem;margin-top:4px;">👥</div>
+                    </div>
+                    <div style="background:linear-gradient(135deg,#1a6e3a,#3ebe6a);border-radius:18px;padding:18px;text-align:center;box-shadow:0 4px 16px rgba(58,180,100,0.3);">
+                        <div style="color:rgba(255,255,255,0.55);font-size:0.7rem;margin-bottom:6px;">Wallet Balance</div>
+                        <div style="color:white;font-size:1.3rem;font-weight:700;">₹<span id="wallet-bal">0</span></div>
+                        <div style="font-size:1.2rem;margin-top:4px;">💰</div>
+                    </div>
+                </div>
+
+                <!-- Affiliate Links -->
+                <div style="background:white;border-radius:20px;padding:18px;margin-bottom:12px;box-shadow:0 2px 12px rgba(0,0,0,0.06);">
+                    <h4 style="margin-bottom:5px;font-size:0.9rem;"><i class="fas fa-link" style="color:#8b5cf6;"></i> Affiliate Links</h4>
+                    <p style="font-size:0.75rem;color:#aaa;margin-bottom:12px;">Share karo — commission kamao!</p>
+                    <div id="affiliate-links-box">
+                        <div style="color:#aaa;font-size:0.85rem;text-align:center;padding:10px;">Loading...</div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+
+        <!-- My Orders -->
+        <div id="user-orders" class="tab-content hidden">
+            <h2 style="margin-bottom:20px;">My Orders</h2>
+            <div class="data-table-container">
+                <table>
+                    <thead><tr><th>Date</th><th>Package</th><th>Amount</th><th>Proof</th><th>Status</th></tr></thead>
+                    <tbody id="my-orders-list"></tbody>
+                </table>
+            </div>
+        </div>
+
+        <!-- My Team -->
+        <div id="user-team" class="tab-content hidden">
+            <h2 style="margin-bottom:20px;">My Team</h2>
+            <div class="data-table-container">
+                <table>
+                    <thead><tr><th>Photo</th><th>Name</th><th>Package</th><th>Joining Date</th><th>Status</th></tr></thead>
+                    <tbody id="my-team-list"></tbody>
+                </table>
+            </div>
+        </div>
+
+        <!-- Earnings History -->
+        <div id="user-earnings" class="tab-content hidden">
+            <h2 style="margin-bottom:20px;">Earnings History</h2>
+            <div class="data-table-container">
+                <table>
+                    <thead><tr><th>Date</th><th>Source</th><th>Amount</th><th>Type</th></tr></thead>
+                    <tbody id="earnings-list"></tbody>
+                </table>
+            </div>
+        </div>
+
+        <!-- Leaderboard -->
+        <div id="user-leaderboard" class="tab-content hidden">
+            <h2 style="margin-bottom:20px;">Top Earners</h2>
+            <div class="data-table-container">
+                <table>
+                    <thead><tr><th>Rank</th><th>User</th><th>Package</th><th>Earnings</th></tr></thead>
+                    <tbody id="leaderboard-list"></tbody>
+                </table>
+            </div>
+        </div>
+
+        <!-- Upgrade Package -->
+        <div id="user-packages" class="tab-content hidden">
+            <h2 style="margin-bottom:5px;">Upgrade Package</h2>
+            <p style="margin-bottom:20px; color:#777;">Current Package: <strong id="current-pkg-name">-</strong></p>
+            <div id="pkg-list-upgrade" style="display:flex; gap:15px; flex-wrap:wrap;"></div>
+        </div>
+
+        <!-- Withdraw -->
+        <div id="user-withdraw" class="tab-content hidden">
+            <h2 style="margin-bottom:20px;">Withdraw</h2>
+            <div class="dash-form" style="margin-bottom:25px;">
+                <h4 style="margin-bottom:15px;">Request Withdrawal</h4>
+                <label>Amount (Min ₹100)</label>
+                <input type="number" id="withdraw-amount" placeholder="Enter amount" min="100">
+                <label>Payment Method</label>
+                <select id="withdraw-method"><option>UPI</option><option>Bank Transfer</option></select>
+                <label>Payment Details (UPI ID / Account)</label>
+                <input type="text" id="withdraw-details" placeholder="Enter UPI ID or Account details">
+                <button class="btn btn-primary" onclick="requestWithdraw()" style="margin-top:5px;"><i class="fas fa-paper-plane"></i> Submit Request</button>
+            </div>
+            <div class="data-table-container">
+                <h4 style="margin-bottom:10px;">Withdrawal History</h4>
+                <table>
+                    <thead><tr><th>Date</th><th>Amount</th><th>Method</th><th>Status</th></tr></thead>
+                    <tbody id="withdraw-history-body"></tbody>
+                </table>
+            </div>
+        </div>
+
+        <!-- Profile Settings -->
+        <div id="user-profile" class="tab-content hidden">
+            <h2 style="margin-bottom:20px;">Profile Settings</h2>
+            <div class="dash-form">
+                <h4 style="margin-bottom:10px;">Update Photo</h4>
+                <input type="file" id="profile-pic-input" accept="image/*">
+                <button class="btn btn-primary" onclick="updateProfilePic()" style="margin-top:5px;"><i class="fas fa-upload"></i> Upload Photo</button>
+                <hr style="margin: 20px 0; border:0; border-top:1px solid #eee;">
+                <h4 style="margin-bottom:10px;">Update Name</h4>
+                <input type="text" id="update-name-input" placeholder="Enter new name">
+                <button class="btn btn-success" onclick="updateProfileName()" style="margin-top:5px;"><i class="fas fa-save"></i> Update Name</button>
+            </div>
+        </div>
+
+        <!-- Support -->
+        <div id="user-support" class="tab-content hidden">
+            <h2 style="margin-bottom:20px;">Customer Service</h2>
+            <!-- WhatsApp Direct Chat -->
+            <div style="background:linear-gradient(135deg,#25D366,#128C7E);border-radius:20px;padding:24px;text-align:center;margin-bottom:20px;color:white;">
+                <div style="font-size:3rem;margin-bottom:10px;">💬</div>
+                <h3 style="margin-bottom:8px;font-size:1.1rem;">WhatsApp par seedha baat karo</h3>
+                <p style="font-size:0.82rem;opacity:0.9;margin-bottom:18px;">Admin se directly WhatsApp pe contact karo — fast reply milega!</p>
+                <a id="wa-support-btn" href="https://wa.me/923001234567?text=Hi%20Smart%20Growthhh%20Support%2C%20mujhe%20help%20chahiye." target="_blank"
+                   style="display:inline-flex;align-items:center;gap:10px;background:white;color:#25D366;font-weight:700;padding:13px 28px;border-radius:50px;text-decoration:none;font-size:0.95rem;box-shadow:0 4px 15px rgba(0,0,0,0.2);">
+                    <i class="fab fa-whatsapp" style="font-size:1.3rem;"></i> WhatsApp pe Contact Karo
+                </a>
+            </div>
+            <!-- Message form as backup -->
+            <div class="dash-form" style="background:white;border-radius:16px;padding:20px;">
+                <h4 style="margin-bottom:12px;color:#555;"><i class="fas fa-envelope"></i> Ya message bhejo</h4>
+                <textarea id="support-msg" rows="4" placeholder="Apni problem likhein..." style="width:100%;padding:12px;border:1px solid #ddd;border-radius:10px;font-family:Poppins,sans-serif;resize:none;"></textarea>
+                <div style="display:flex;gap:10px;margin-top:10px;flex-wrap:wrap;">
+                    <button class="btn btn-primary" onclick="sendSupportWA()" style="flex:1;min-width:140px;"><i class="fab fa-whatsapp"></i> WhatsApp se Bhejo</button>
+                    <button class="btn" onclick="sendSupport()" style="flex:1;min-width:140px;background:#eee;color:#333;"><i class="fas fa-paper-plane"></i> Database mein Save</button>
+                </div>
+            </div>
+        </div>
+    </main>
+</div>
+
+<!-- 4. ADMIN DASHBOARD -->
+<div id="admin-dashboard" class="hidden dashboard-wrapper">
+    <aside class="sidebar" id="admin-sidebar" style="background: linear-gradient(180deg, #050505, #1a1a1a);">
+        <button class="close-sidebar-btn" onclick="toggleSidebar('admin-sidebar')">✕</button>
+        <div class="sidebar-brand" style="color:#f1c40f;">⚙ ADMIN PANEL</div>
+        <ul class="sidebar-menu">
+            <li onclick="switchAdminTab('admin-home')" class="active" id="atab-admin-home"><i class="fas fa-tachometer-alt"></i> Overview</li>
+            <li onclick="switchAdminTab('admin-orders')" id="atab-admin-orders"><i class="fas fa-check-circle"></i> Verify Orders</li>
+            <li onclick="switchAdminTab('admin-users')" id="atab-admin-users"><i class="fas fa-users"></i> Users List</li>
+            <li onclick="switchAdminTab('admin-packages')" id="atab-admin-packages"><i class="fas fa-box"></i> Manage Packages</li>
+            <li onclick="switchAdminTab('admin-qr')" id="atab-admin-qr"><i class="fas fa-qrcode"></i> QR Payment Setup</li>
+            <li onclick="switchAdminTab('admin-withdraws')" id="atab-admin-withdraws"><i class="fas fa-wallet"></i> Withdrawals</li>
+            <li onclick="logout()" class="logout-btn"><i class="fas fa-sign-out-alt"></i> Logout</li>
+        </ul>
+    </aside>
+    <main class="main-content">
+        <div class="dash-top-bar">
+            <div style="display:flex; align-items:center;">
+                <button class="menu-btn" onclick="toggleSidebar('admin-sidebar')">☰</button>
+                <h2 style="color:var(--primary-color);">ADMIN CONTROL</h2>
+            </div>
+            <div class="top-user-info">ADMIN 👤</div>
+        </div>
+
+        <div id="admin-home" class="admin-tab-content tab-content">
+            <h2 style="margin-bottom:20px;">Admin Overview</h2>
+            <div class="revenue-section">
+                <div class="card">
+                    <div class="rev-info"><h4>Total Users</h4><div class="rev-amount" id="total-users-count">0</div></div>
+                    <div class="rev-icon"><i class="fas fa-users"></i></div>
+                </div>
+                <div class="card">
+                    <div class="rev-info"><h4>Pending Withdrawals</h4><div class="rev-amount" id="pending-withdraw-count">0</div></div>
+                    <div class="rev-icon"><i class="fas fa-clock"></i></div>
+                </div>
+                <div class="card">
+                    <div class="rev-info"><h4>Total Approved Payout</h4><div class="rev-amount">₹<span id="total-payout">0</span></div></div>
+                    <div class="rev-icon"><i class="fas fa-check-circle"></i></div>
+                </div>
+            </div>
+        </div>
+
+        <div id="admin-orders" class="admin-tab-content tab-content hidden">
+            <h3 style="margin-bottom:15px;">Verify Orders</h3>
+            <div class="data-table-container">
+                <table>
+                    <thead><tr><th>Proof</th><th>User</th><th>Package</th><th>Amount</th><th>Status</th><th>Date</th><th>Action</th></tr></thead>
+                    <tbody id="admin-orders-list"></tbody>
+                </table>
+            </div>
+        </div>
+
+        <div id="admin-users" class="admin-tab-content tab-content hidden">
+            <h3 style="margin-bottom:15px;">All Users</h3>
+            <div class="data-table-container">
+                <table>
+                    <thead><tr><th>User</th><th>Package</th><th>Balance</th><th>Order Status</th><th>Action</th></tr></thead>
+                    <tbody id="admin-users-list"></tbody>
+                </table>
+            </div>
+        </div>
+
+        <div id="admin-packages" class="admin-tab-content tab-content hidden">
+            <div class="dash-form card" style="max-width:100%; margin-bottom:25px;">
+                <h3 style="margin-bottom:20px;">Add New Package</h3>
+                <div class="form-group"><label>Package Name</label><input type="text" id="new-pkg-name" placeholder="e.g. Gold"></div>
+                <div class="form-group"><label>Price (₹)</label><input type="number" id="new-pkg-price" placeholder="e.g. 599"></div>
+                <div class="form-group"><label>Commission % <small style="color:#8e44ad;">(Affiliate/Referral earners ko milega)</small></label><input type="number" id="new-pkg-commission" placeholder="e.g. 15" min="0" max="100"></div>
+                <div class="form-group"><label>Description</label><textarea id="new-pkg-desc" rows="3" placeholder="Features included..."></textarea></div>
+                <div class="form-group"><label>Package Image</label><input type="file" id="new-pkg-image" accept="image/*"></div>
+                <button class="btn btn-primary" onclick="addNewPackage()"><i class="fas fa-plus"></i> Add Package</button>
+            </div>
+            <div class="data-table-container">
+                <h3 style="margin-bottom:15px;">Existing Packages</h3>
+                <table><thead><tr><th>Image</th><th>Name</th><th>Price</th><th>Commission %</th><th>Description</th><th>Action</th></tr></thead><tbody id="admin-pkg-list"></tbody></table>
+            </div>
+        </div>
+
+        <!-- ADMIN QR PAYMENT SETUP -->
+        <div id="admin-qr" class="admin-tab-content tab-content hidden">
+            <h3 style="margin-bottom:20px;"><i class="fas fa-qrcode"></i> Payment QR Code Setup</h3>
+            <!-- WhatsApp Number Setting -->
+            <div class="dash-form card" style="max-width:100%; margin-bottom:25px; background:linear-gradient(135deg,rgba(37,211,102,0.08),rgba(18,140,126,0.08)); border:1px solid rgba(37,211,102,0.3);">
+                <h4 style="margin-bottom:15px; color:#25D366;"><i class="fab fa-whatsapp"></i> Support WhatsApp Number</h4>
+                <p style="font-size:0.82rem; color:#666; margin-bottom:12px;">Yeh number users ko support ke liye dikhega. Country code ke saath likhein (e.g. 923001234567)</p>
+                <div style="display:flex; gap:10px; flex-wrap:wrap;">
+                    <input type="text" id="admin-wa-number" placeholder="e.g. 923001234567" style="flex:1; min-width:200px; padding:12px; border:1px solid rgba(37,211,102,0.3); border-radius:10px; font-family:Poppins,sans-serif;">
+                    <button class="btn" onclick="saveAdminWA()" style="background:#25D366; color:white; border-radius:50px; padding:12px 24px; box-shadow:0 4px 15px rgba(37,211,102,0.3);"><i class="fab fa-whatsapp"></i> Save Number</button>
+                </div>
+            </div>
+            <div class="dash-form card" style="max-width:100%; margin-bottom:25px;">
+                <div style="display:grid; grid-template-columns:1fr 220px; gap:30px; align-items:start;">
+                    <div>
+                        <div class="form-group"><label>Payment Method (e.g. JazzCash, EasyPaisa, UPI)</label><input type="text" id="qr-method-input" placeholder="e.g. JazzCash"></div>
+                        <div class="form-group"><label>Account Number / UPI ID</label><input type="text" id="qr-number-input" placeholder="e.g. 0300-1234567"></div>
+                        <div class="form-group"><label>Account Holder Name</label><input type="text" id="qr-holder-input" placeholder="e.g. Muhammad Ali"></div>
+                        <div class="form-group"><label>Payment Instructions (users ko dikhega)</label><textarea id="qr-instructions-input" rows="3" placeholder="e.g. 1. QR scan karo ya number par amount bhejo&#10;2. Screenshot lo&#10;3. Registration form mein upload karo"></textarea></div>
+                        <div class="form-group">
+                            <label>QR Code Image Upload</label>
+                            <input type="file" id="qr-image-input" accept="image/*" onchange="previewAdminQR(event)">
+                            <small style="color:var(--primary-color);">*JazzCash / EasyPaisa / UPI app se QR download karke yahan upload karo</small>
+                        </div>
+                        <button class="btn btn-primary" onclick="saveQRSettings()"><i class="fas fa-save"></i> Save QR Settings</button>
+                    </div>
+                    <div style="text-align:center;">
+                        <div style="font-size:0.85rem; color:#777; margin-bottom:10px; font-weight:600;">QR Preview</div>
+                        <div style="width:160px; height:160px; border:2px dashed #ddd; border-radius:12px; display:flex; align-items:center; justify-content:center; margin:0 auto 10px; background:#f9f9f9; overflow:hidden;">
+                            <i class="fas fa-qrcode" style="font-size:60px; color:#ddd;" id="qr-placeholder-icon"></i>
+                            <img id="admin-qr-img" src="" style="display:none; max-width:100%; max-height:100%; object-fit:contain;" alt="QR Code">
+                        </div>
+                        <div id="qr-method-preview" style="font-size:0.9rem; font-weight:600; color:var(--primary-color);"></div>
+                        <div id="qr-number-preview" style="font-size:0.85rem; color:#555;"></div>
+                        <div id="qr-holder-preview" style="font-size:0.8rem; color:#888;"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div id="admin-withdraws" class="admin-tab-content tab-content hidden">
+            <div class="data-table-container">
+                <table><thead><tr><th>User</th><th>Amount</th><th>Details</th><th>Status</th><th>Action</th></tr></thead>
+                <tbody id="admin-withdraw-list"></tbody></table>
+            </div>
+        </div>
+    </main>
+</div>
+
+<!-- ===================== FIREBASE SDK ===================== -->
+<script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-database-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-storage-compat.js"></script>
+
+<script>
+    // ============================================================
+    // ⚠️  IMPORTANT: Replace with YOUR actual Firebase config!
+    // Go to: Firebase Console → Project Settings → Your Apps
+    // ============================================================
+    const firebaseConfig = {
+  apiKey: "AIzaSyDK3TMOIihWWxxDjaRrGs1lM0ElCDXKY1k",
+  authDomain: "side-income-77361.firebaseapp.com",
+  databaseURL: "https://side-income-77361-default-rtdb.firebaseio.com",
+  projectId: "side-income-77361",
+  storageBucket: "side-income-77361.firebasestorage.app",
+  messagingSenderId: "596689350903",
+  appId: "1:596689350903:web:fd6624ddc477e84dede3f2",
+  measurementId: "G-YT08YRKFN5"
+};
+
+    try {
+        firebase.initializeApp(firebaseConfig);
+    } catch(e) {
+        console.error("Firebase init error:", e);
+    }
+    const db = firebase.database();
+    const storage = firebase.storage();
+
+    let usersList = [];
+    let packagesList = [];
+    let withdrawalsList = [];
+    let transactionsList = [];
+    let ordersList = [];
+    let currentUser = null;
+    let selectedPackageForReg = null;
+
+    // Session restore on refresh/back
+    function saveSession(user) {
+        try {
+            sessionStorage.setItem('sg_user', JSON.stringify(user));
+        } catch(e) {}
+    }
+    function clearSession() {
+        try { sessionStorage.removeItem('sg_user'); } catch(e) {}
+    }
+    function restoreSession() {
+        try {
+            const saved = sessionStorage.getItem('sg_user');
+            if (!saved) return;
+            const user = JSON.parse(saved);
+            if (!user) return;
+            if (user.isAdmin) {
+                currentUser = user;
+                showPage('admin-dashboard');
+                switchAdminTab('admin-home');
+                renderAdminData();
+                return;
+            }
+            if (user.firebaseKey) {
+                // Show dashboard immediately with saved data, then refresh from Firebase
+                currentUser = user;
+                showPage('user-dashboard');
+                renderUserData();
+                switchTab('user-home');
+                // Then sync fresh data in background
+                const trySync = setInterval(() => {
+                    const fresh = usersList.find(u => u.firebaseKey === user.firebaseKey);
+                    if (fresh) {
+                        clearInterval(trySync);
+                        currentUser = fresh;
+                        saveSession(fresh);
+                        renderUserData();
+                    }
+                }, 300);
+                setTimeout(() => clearInterval(trySync), 8000);
+            }
+        } catch(e) { console.log('Session restore error:', e); }
+    }
+
+    // --- DATA SYNC ---
+    db.ref('users').on('value', (snapshot) => {
+        const data = snapshot.val();
+        usersList = data ? Object.entries(data).map(([key, val]) => ({...val, firebaseKey: key})) : [];
+        if (currentUser && !currentUser.isAdmin) {
+            const fresh = usersList.find(u => u.firebaseKey === currentUser.firebaseKey);
+            if (fresh) {
+                currentUser = fresh;
+                saveSession(fresh); // Keep session fresh
+            }
+            renderUserData();
+        }
+        if (currentUser && currentUser.isAdmin) renderAdminData();
+    });
+
+    db.ref('packages').on('value', (snapshot) => {
+        const data = snapshot.val();
+        packagesList = data ? Object.entries(data).map(([key, val]) => ({...val, firebaseKey: key})) : [];
+        renderPublicCourses();
+        renderLandingPackages();
+        if (currentUser && !currentUser.isAdmin) { renderUpgradePackages(); renderRegPackages(); renderAffiliateLinks(); }
+        if (currentUser && currentUser.isAdmin) renderAdminData();
+    });
+
+    db.ref('withdrawals').on('value', (snapshot) => {
+        const data = snapshot.val();
+        withdrawalsList = data ? Object.entries(data).map(([key, val]) => ({...val, firebaseKey: key})) : [];
+        if (currentUser && !currentUser.isAdmin) renderUserWithdraws();
+        if (currentUser && currentUser.isAdmin) renderAdminData();
+    });
+
+    db.ref('transactions').on('value', (snapshot) => {
+        const data = snapshot.val();
+        transactionsList = data ? Object.entries(data).map(([key, val]) => ({...val, firebaseKey: key})) : [];
+        if (currentUser && !currentUser.isAdmin) {
+            renderEarningsHistory();
+            renderUserData(); // Auto-update revenue cards when new commission arrives
+        }
+    });
+
+    db.ref('orders').on('value', (snapshot) => {
+        const data = snapshot.val();
+        ordersList = data ? Object.entries(data).map(([key, val]) => ({...val, firebaseKey: key})) : [];
+        if (currentUser && !currentUser.isAdmin) renderMyOrders();
+        if (currentUser && currentUser.isAdmin) renderAdminOrders();
+    });
+
+    // BUG FIX: coursesData had broken JS syntax (missing closing quote + bracket)
+    const coursesData = [
+        { title: "Digital Marketing", desc: "Learn SEO & Ads", img: "https://picsum.photos/seed/dm/300/200" },
+        { title: "Web Development", desc: "HTML, CSS, JS", img: "https://picsum.photos/seed/webdev/300/200" },
+        { title: "Graphic Design", desc: "Photoshop Master", img: "https://picsum.photos/seed/design/300/200" }
+    ];
+
+    function renderPublicCourses() {
+        const el = document.getElementById('public-courses-list');
+        if (!el) return;
+        const allCourses = [...coursesData];
+        packagesList.slice(0, 3).forEach(p => allCourses.push({ title: p.name, desc: p.description || 'Premium Package', img: p.image || 'https://picsum.photos/seed/pkg/300/200' }));
+        el.innerHTML = allCourses.map(c => `
+            <div class="course-card">
+                <img src="${c.img}" class="course-img" onerror="this.src='https://picsum.photos/seed/default/300/200'">
+                <div class="course-content">
+                    <h3>${c.title}</h3><p>${c.desc}</p>
+                    <button class="btn btn-primary" style="width:100%" onclick="showAuth('register')">Join Now</button>
+                </div>
+            </div>`).join('');
+    }
+
+    function renderLandingPackages() {
+        const el = document.getElementById('lp-packages-list');
+        if (!el) return;
+        if (!packagesList.length) {
+            el.innerHTML = '<div style="text-align:center; color:rgba(255,255,255,0.4); padding:30px; font-size:0.9rem;">Abhi koi package available nahi. Jald aa raha hai!</div>';
+            return;
+        }
+        const icons = ['⚡','🔥','👑','💎','🚀','⭐'];
+        el.innerHTML = packagesList.map((p, i) => {
+            const isPopular = i === 1 || (packagesList.length === 1);
+            return `<div class="lp-pkg-card${isPopular ? ' popular' : ''}">
+                ${p.image ? `<img src="${p.image}" style="width:50px;height:50px;border-radius:14px;object-fit:cover;flex-shrink:0;" onerror="this.outerHTML='<div class=\\'lp-pkg-icon\\' style=\\'background:rgba(139,92,246,0.15);\\'>${icons[i % icons.length]}</div>'">`
+                          : `<div class="lp-pkg-icon" style="background:rgba(139,92,246,0.15);">${icons[i % icons.length]}</div>`}
+                <div class="lp-pkg-info">
+                    <div class="lp-pkg-name">${p.name}${isPopular ? ' <span style="background:linear-gradient(135deg,#8b5cf6,#6366f1);color:white;font-size:0.6rem;padding:2px 8px;border-radius:20px;margin-left:6px;">Popular</span>' : ''}</div>
+                    <div class="lp-pkg-desc">${p.description || 'Premium affiliate package'}</div>
+                </div>
+                <div class="lp-pkg-right">
+                    <div style="font-size:0.85rem;font-weight:700;color:#c084fc;margin-bottom:4px;">₹${p.price}</div>
+                    <div class="lp-pkg-commission">${p.commission || 10}% Commission</div>
+                </div>
+            </div>`;
+        }).join('');
+    }
+
+    window.onload = () => {
+        renderPublicCourses();
+        renderLandingPackages();
+        restoreSession();
+        // Load admin WhatsApp for floating button
+        db.ref('settings/whatsapp').once('value', snap => {
+            const d = snap.val();
+            if (d && d.number) {
+                const fl = document.getElementById('float-wa-link');
+                if (fl) fl.href = 'https://wa.me/' + d.number + '?text=Hi%20Smart%20Growthhh%20Support!';
+            }
+        });
+    };
+
+    // --- NAVIGATION ---
+    function showPage(id) {
+        ['landing-page','auth-page','user-dashboard','admin-dashboard'].forEach(p => document.getElementById(p).classList.add('hidden'));
+        document.getElementById(id).classList.remove('hidden');
+    }
+    function showAuth(type) { showPage('auth-page'); toggleAuth(type); }
+    function toggleAuth(type) {
+        document.getElementById('login-form').classList.toggle('hidden', type !== 'login');
+        document.getElementById('register-form').classList.toggle('hidden', type !== 'register');
+    }
+
+    // Sidebar toggle with overlay backdrop for mobile
+    function toggleSidebar(sidebarId) {
+        const sidebar = document.getElementById(sidebarId);
+        const isOpen = sidebar.classList.contains('open');
+        sidebar.classList.toggle('open');
+        // Overlay
+        let overlay = document.getElementById('sidebar-overlay');
+        if (!overlay) {
+            overlay = document.createElement('div');
+            overlay.id = 'sidebar-overlay';
+            overlay.style.cssText = 'position:fixed;inset:0;background:rgba(0,0,0,0.5);z-index:999;display:none;';
+            overlay.onclick = () => { sidebar.classList.remove('open'); overlay.style.display='none'; };
+            document.body.appendChild(overlay);
+        }
+        overlay.style.display = isOpen ? 'none' : 'block';
+    }
+
+    function openModal(imgSrc) {
+        document.getElementById('modalImg').src = imgSrc;
+        document.getElementById('imgModal').style.display = 'flex';
+    }
+    function closeModal() { document.getElementById('imgModal').style.display = 'none'; }
+
+    // --- AUTH ---
+    // BUG FIX: Removed form onsubmit; using direct onclick instead to avoid form submission issues
+    function handleLogin() {
+        const id = document.getElementById('login-id').value.trim();
+        const pass = document.getElementById('login-pass').value;
+        if (!id || !pass) { showToast("Please enter email and password", "error"); return; }
+
+        if (id === "admin@smart.com" && pass === "123456789@kulvinder") {
+            currentUser = { name: "Admin", isAdmin: true };
+            saveSession(currentUser);
+            showPage('admin-dashboard');
+            switchAdminTab('admin-home');
+            renderAdminData();
+            return;
+        }
+        const user = usersList.find(u => (u.email === id || u.mobile === id) && u.password === pass);
+        if (user) {
+            currentUser = user;
+            saveSession(user);
+            showPage('user-dashboard');
+            renderUserData();
+            switchTab('user-home');
+        } else {
+            showToast("Invalid email/mobile or password", "error");
+        }
+    }
+
+    function logout() { currentUser = null; selectedPackageForReg = null; clearSession(); showPage('landing-page'); }
+
+    function goToRegStep1() {
+        document.getElementById('reg-step-2').classList.add('hidden');
+        document.getElementById('reg-step-3').classList.add('hidden');
+        document.getElementById('reg-step-1').classList.remove('hidden');
+    }
+
+    function goToRegStep2() {
+        const name = document.getElementById('reg-name').value.trim();
+        const email = document.getElementById('reg-email').value.trim();
+        const mobile = document.getElementById('reg-mobile').value.trim();
+        const pass = document.getElementById('reg-pass').value;
+        if (!name || !email || !mobile || !pass) { showToast("Please fill all required fields", "error"); return; }
+        if (pass.length < 6) { showToast("Password must be at least 6 characters", "error"); return; }
+        if (packagesList.length === 0) { showToast("No packages available. Contact admin.", "error"); return; }
+        renderRegPackages();
+        document.getElementById('reg-step-1').classList.add('hidden');
+        document.getElementById('reg-step-2').classList.remove('hidden');
+    }
+
+    function selectPackageForReg(pkg) {
+        selectedPackageForReg = pkg;
+        document.getElementById('pay-pkg-name').innerText = pkg.name;
+        document.getElementById('pay-pkg-price').innerText = pkg.price;
+        document.getElementById('reg-step-2').classList.add('hidden');
+        document.getElementById('reg-step-3').classList.remove('hidden');
+        loadQRForReg();
+    }
+
+    function setRegBtn(loading) {
+        const btn = document.querySelector('#reg-step-3 .btn-primary');
+        if (!btn) return;
+        btn.disabled = loading;
+        btn.innerHTML = loading
+            ? '<i class="fas fa-spinner fa-spin"></i> Processing... Please wait'
+            : '✔ Pay & Register';
+    }
+
+    function completeRegistration() {
+        const utr = document.getElementById('pay-utr').value.trim();
+        const fileInput = document.getElementById('pay-screenshot');
+        if (!selectedPackageForReg) { showToast("Pehle package select karo", "error"); return; }
+        if (!utr) { showToast("Transaction ID (UTR) enter karo", "error"); return; }
+        if (!fileInput.files || fileInput.files.length === 0) { showToast("Payment screenshot upload karo", "error"); return; }
+
+        const name = document.getElementById('reg-name').value.trim();
+        const email = document.getElementById('reg-email').value.trim();
+        const mobile = document.getElementById('reg-mobile').value.trim();
+        const pass = document.getElementById('reg-pass').value;
+
+        if (!name || !email || !mobile || !pass) {
+            showToast("Koi zaruri field khali hai — Step 1 check karo", "error");
+            goToRegStep1(); return;
+        }
+        if (usersList.find(u => u.email === email)) { showToast("Yeh email pehle se registered hai!", "error"); return; }
+
+        setRegBtn(true);
+        showToast("Processing...", "info");
+
+        // Compress image with canvas (~2MB -> ~80KB), no Firebase Storage needed
+        const file = fileInput.files[0];
+        const img = new Image();
+        const reader = new FileReader();
+        reader.onload = function(e) {
+            img.onload = function() {
+                const canvas = document.createElement('canvas');
+                const MAX = 600;
+                let w = img.width, h = img.height;
+                if (w > h) { if (w > MAX) { h = Math.round(h * MAX / w); w = MAX; } }
+                else { if (h > MAX) { w = Math.round(w * MAX / h); h = MAX; } }
+                canvas.width = w; canvas.height = h;
+                canvas.getContext('2d').drawImage(img, 0, 0, w, h);
+                const compressed = canvas.toDataURL('image/jpeg', 0.6);
+                saveUserToDB(name, email, mobile, pass, utr, compressed);
+            };
+            img.src = e.target.result;
+        };
+        reader.readAsDataURL(file);
+    }
+
+    function saveUserToDB(name, email, mobile, pass, utr, screenshotUrl) {
+        const refCode = document.getElementById('reg-ref').value.trim();
+
+        const newUser = {
+            name, email, mobile, password: pass,
+            refCode: name.substring(0, 3).toUpperCase() + Math.floor(Math.random() * 9000 + 1000),
+            refBy: refCode,
+            balance: 0,
+            package: selectedPackageForReg.name,
+            packagePrice: selectedPackageForReg.price,
+            packageImage: selectedPackageForReg.image || '',
+            packageDescription: selectedPackageForReg.description || '',
+            paymentScreenshot: screenshotUrl,
+            photo: "https://picsum.photos/seed/" + encodeURIComponent(name) + "/100/100",
+            status: "Pending",
+            createdAt: new Date().toISOString()
+        };
+
+        db.ref('users').push(newUser).then((ref) => {
+            const newOrder = {
+                userName: name,
+                userEmail: email,
+                packageName: selectedPackageForReg.name,
+                packagePrice: selectedPackageForReg.price,
+                proofScreenshot: screenshotUrl,
+                utr: utr,
+                status: "Pending",
+                date: new Date().toLocaleDateString()
+            };
+            return db.ref('orders').push(newOrder);
+            // Commission will be added ONLY when admin verifies the order
+        }).then(() => {
+            showToast("✅ Registration successful! Admin approval ka wait karo.", "success");
+            ['reg-name','reg-email','reg-mobile','reg-pass','reg-ref','pay-utr'].forEach(id => {
+                const el = document.getElementById(id);
+                if (el) el.value = '';
+            });
+            const ss = document.getElementById('pay-screenshot');
+            if (ss) ss.value = '';
+            selectedPackageForReg = null;
+            setRegBtn(false);
+            goToRegStep1();
+            toggleAuth('login');
+        }).catch(err => {
+            console.error("DB save error:", err);
+            showToast("Error: " + err.message + " — dobara try karo", "error");
+            setRegBtn(false);
+        });
+    }
+
+    // --- DASHBOARD TABS ---
+    function switchTab(tabId) {
+        document.querySelectorAll('#user-dashboard .tab-content').forEach(t => t.classList.add('hidden'));
+        const el = document.getElementById(tabId);
+        if (el) el.classList.remove('hidden');
+        if (tabId === 'user-support') loadAdminWhatsApp();
+
+        // Update active menu item
+        document.querySelectorAll('#user-sidebar .sidebar-menu li').forEach(li => li.classList.remove('active'));
+        const activeTab = document.getElementById('tab-' + tabId);
+        if (activeTab) activeTab.classList.add('active');
+
+        if (window.innerWidth <= 768) {
+            document.getElementById('user-sidebar').classList.remove('open');
+            const overlay = document.getElementById('sidebar-overlay');
+            if (overlay) overlay.style.display = 'none';
+        }
+    }
+
+    function renderUserData() {
+        if (!currentUser) return;
+        document.getElementById('header-username').innerText = currentUser.name + "!";
+        document.getElementById('profile-name').innerText = currentUser.name;
+        document.getElementById('profile-package').innerText = currentUser.package || 'Basic';
+        document.getElementById('my-ref-code').value = currentUser.refCode || '';
+        document.getElementById('dash-avatar').src = currentUser.photo || "https://picsum.photos/seed/default/100/100";
+        const bal = parseInt(currentUser.balance || 0);
+        document.getElementById('total-earnings').innerText = bal;
+        if (document.getElementById('wallet-bal')) document.getElementById('wallet-bal').innerText = bal;
+        const myRefs = usersList.filter(u => u.refBy === currentUser.refCode);
+        document.getElementById('ref-count').innerText = myRefs.length;
+        // Revenue breakdown from transactions
+        const myTrans = transactionsList.filter(t => t.userId === currentUser.firebaseKey);
+        const today = new Date().toLocaleDateString();
+        const todayEarn = myTrans.filter(t => t.date === today).reduce((s,t) => s + parseInt(t.amount||0), 0);
+        const now = new Date(); const weekAgo = new Date(now - 7*24*60*60*1000); const monthAgo = new Date(now - 30*24*60*60*1000);
+        const weekEarn = myTrans.filter(t => new Date(t.date) >= weekAgo).reduce((s,t) => s + parseInt(t.amount||0), 0);
+        const monthEarn = myTrans.filter(t => new Date(t.date) >= monthAgo).reduce((s,t) => s + parseInt(t.amount||0), 0);
+        document.getElementById('today-rev').innerText = todayEarn;
+        if (document.getElementById('week-rev')) document.getElementById('week-rev').innerText = weekEarn;
+        if (document.getElementById('month-rev')) document.getElementById('month-rev').innerText = monthEarn;
+        renderUserWithdraws();
+        renderUpgradePackages();
+        renderMyTeam();
+        renderLeaderboard();
+        renderEarningsHistory();
+        renderMyOrders();
+        renderAffiliateLinks();
+    }
+
+    function renderRegPackages() {
+        document.getElementById('reg-pkg-list').innerHTML = packagesList.map(p => `
+            <div class="pkg-select-card" onclick='selectPackageForReg(${JSON.stringify({name:p.name,price:p.price,image:p.image,description:p.description,firebaseKey:p.firebaseKey})})'>
+                <img src="${p.image || 'https://picsum.photos/seed/pkg/160/120'}" class="pkg-thumb" onerror="this.src='https://picsum.photos/160/120'">
+                <div style="font-weight:600;">${p.name}</div>
+                <div class="pkg-price">₹${p.price}</div>
+                <div style="font-size:0.8rem; color:#777;">${(p.description || '').substring(0, 40)}</div>
+            </div>`).join('');
+    }
+
+    function renderUpgradePackages() {
+        if (!currentUser) return;
+        document.getElementById('current-pkg-name').innerText = currentUser.package || '-';
+        const currentPrice = currentUser.packagePrice ? parseInt(currentUser.packagePrice) : 0;
+        const upgrades = packagesList.filter(p => parseInt(p.price) > currentPrice);
+        document.getElementById('pkg-list-upgrade').innerHTML = upgrades.length ? upgrades.map(p => `
+            <div class="card" style="max-width:200px; text-align:center;">
+                <img src="${p.image}" style="width:60px; height:60px; object-fit:cover; border-radius:50%;" onerror="this.src='https://picsum.photos/60'">
+                <div style="font-weight:700; margin:8px 0;">${p.name}</div>
+                <div style="color:var(--primary-color); font-size:1.2rem; font-weight:700;">₹${p.price}</div>
+                <div style="font-size:0.8rem; color:#777; margin:5px 0;">${(p.description || '').substring(0,40)}</div>
+                <button class="btn btn-primary btn-sm" style="margin-top:8px;" onclick="buyPackage('${p.name}','${p.price}','${p.image}','${p.firebaseKey}')">Buy Now</button>
+            </div>`).join('') : '<p style="color:#aaa;">No higher packages available.</p>';
+    }
+
+    function buyPackage(name, price, image, pkgKey) {
+        if (!currentUser || currentUser.isAdmin) return;
+        if (confirm(`Upgrade to ${name} for ₹${price}?`)) {
+            db.ref('users/' + currentUser.firebaseKey).update({ package: name, packagePrice: price, packageImage: image })
+                .then(() => showToast('Upgraded to ' + name + '!', 'success'));
+        }
+    }
+
+    function renderMyOrders() {
+        if (!currentUser) return;
+        const myOrders = ordersList.filter(o => o.userName === currentUser.name);
+        document.getElementById('my-orders-list').innerHTML = myOrders.length ? myOrders.map(o => `
+            <tr>
+                <td>${o.date}</td>
+                <td><strong>${o.packageName}</strong></td>
+                <td>₹${o.packagePrice}</td>
+                <td><button class="btn btn-sm btn-primary" onclick="openModal('${o.proofScreenshot}')">View Proof</button></td>
+                <td><span style="padding:5px 12px; border-radius:12px; font-size:0.8rem; font-weight:bold; ${o.status==='Pending'?'background:#ffeeba;color:#856404;':'background:#d4edda;color:#155724;'}">${o.status}</span></td>
+            </tr>`).join('') : `<tr><td colspan="5" style="text-align:center; color:#aaa;">No orders yet.</td></tr>`;
+    }
+
+    function renderMyTeam() {
+        if (!currentUser) return;
+        const myRefs = usersList.filter(u => u.refBy === currentUser.refCode);
+        document.getElementById('my-team-list').innerHTML = myRefs.length ? myRefs.map(u => `
+            <tr>
+                <td><img src="${u.photo || 'https://picsum.photos/30'}" style="width:35px;height:35px;border-radius:50%;object-fit:cover;" onerror="this.src='https://picsum.photos/35'"></td>
+                <td>${u.name}</td><td>${u.package}</td>
+                <td>${new Date(u.createdAt).toLocaleDateString()}</td>
+                <td style="color:green;">Active</td>
+            </tr>`).join('') : `<tr><td colspan="5" style="text-align:center;color:#aaa;">No team members yet.</td></tr>`;
+    }
+
+    function renderEarningsHistory() {
+        if (!currentUser) return;
+        const myTrans = transactionsList.filter(t => t.userId === currentUser.firebaseKey);
+        document.getElementById('earnings-list').innerHTML = myTrans.length ? myTrans.map(t => `
+            <tr><td>${t.date}</td><td>${t.sourceUser || '-'}</td><td style="color:var(--success-color);font-weight:bold;">+₹${t.amount}</td><td>${t.type}</td></tr>
+        `).join('') : `<tr><td colspan="4" style="text-align:center;color:#aaa;">No earnings yet.</td></tr>`;
+    }
+
+    function renderLeaderboard() {
+        const sorted = [...usersList].sort((a, b) => (b.balance || 0) - (a.balance || 0)).slice(0, 10);
+        const medals = ['gold', 'silver', '#cd7f32'];
+        document.getElementById('leaderboard-list').innerHTML = sorted.map((u, i) => `
+            <tr>
+                <td><span style="display:inline-block;width:28px;height:28px;line-height:28px;text-align:center;border-radius:50%;background:${medals[i]||'#aaa'};color:white;font-weight:bold;font-size:0.8rem;">${i+1}</span></td>
+                <td><img src="${u.photo||'https://picsum.photos/30'}" style="width:30px;height:30px;border-radius:50%;vertical-align:middle;margin-right:5px;" onerror="this.src='https://picsum.photos/30'"> ${u.name}</td>
+                <td>${u.package}</td><td style="color:var(--success-color);font-weight:700;">₹${u.balance||0}</td>
+            </tr>`).join('');
+    }
+
+    function renderUserWithdraws() {
+        if (!currentUser) return;
+        const myW = withdrawalsList.filter(w => w.userId === currentUser.firebaseKey);
+        document.getElementById('withdraw-history-body').innerHTML = myW.length ? myW.map(w => `
+            <tr><td>${w.date}</td><td>₹${w.amount}</td><td>${w.method}</td>
+            <td><span style="color:${w.status==='Pending'?'orange':(w.status==='Approved'?'green':'red')}">${w.status}</span></td></tr>
+        `).join('') : `<tr><td colspan="4" style="text-align:center;color:#aaa;">No history</td></tr>`;
+    }
+
+    // BUG FIX: Was parseInt(document.getElementById('withdraw-amount').value; — missing closing bracket
+    function requestWithdraw() {
+        const amtVal = document.getElementById('withdraw-amount').value;
+        const method = document.getElementById('withdraw-method').value;
+        const details = document.getElementById('withdraw-details').value.trim();
+        if (!amtVal || !details) { showToast("Please fill all withdrawal fields", "error"); return; }
+        const amt = parseInt(amtVal);
+        if (isNaN(amt) || amt < 100) { showToast("Minimum withdrawal is ₹100", "error"); return; }
+        if (amt > (currentUser.balance || 0)) { showToast("Insufficient balance!", "error"); return; }
+
+        const req = { userId: currentUser.firebaseKey, userName: currentUser.name, amount: amt, method, details, status: "Pending", date: new Date().toLocaleDateString() };
+        db.ref('withdrawals').push(req).then(() => {
+            return db.ref('users/' + currentUser.firebaseKey).update({ balance: (currentUser.balance || 0) - amt });
+        }).then(() => {
+            showToast("Withdrawal request sent!", "success");
+            document.getElementById('withdraw-amount').value = '';
+            document.getElementById('withdraw-details').value = '';
+        }).catch(err => showToast("Error: " + err.message, "error"));
+    }
+
+    function sendSupport() {
+        const msg = document.getElementById('support-msg').value.trim();
+        if (msg) {
+            db.ref('support').push({ userId: currentUser.firebaseKey, userName: currentUser.name, message: msg, date: new Date().toLocaleDateString() });
+            showToast("Message save ho gaya!", "success");
+            document.getElementById('support-msg').value = '';
+        } else { showToast("Pehle message likhein", "error"); }
+    }
+
+    function sendSupportWA() {
+        const msg = document.getElementById('support-msg').value.trim();
+        if (!msg) { showToast("Pehle apni problem likhein", "error"); return; }
+        db.ref('settings/whatsapp').once('value', snap => {
+            const num = (snap.val() && snap.val().number) ? snap.val().number : '923001234567';
+            const text = encodeURIComponent('Hi Smart Growthhh Support!\nName: ' + (currentUser ? currentUser.name : '') + '\nMessage: ' + msg);
+            window.open('https://wa.me/' + num + '?text=' + text, '_blank');
+        });
+    }
+
+    // Load admin WhatsApp number for support button
+    function loadAdminWhatsApp() {
+        db.ref('settings/whatsapp').once('value', snap => {
+            const d = snap.val();
+            const num = (d && d.number) ? d.number : '923001234567';
+            const btn = document.getElementById('wa-support-btn');
+            if (btn) btn.href = 'https://wa.me/' + num + '?text=Hi%20Smart%20Growthhh%20Support%2C%20mujhe%20help%20chahiye.';
+        });
+    }
+
+    function updateProfilePic() {
+        const fileInput = document.getElementById('profile-pic-input');
+        if (fileInput.files && fileInput.files.length > 0) {
+            const reader = new FileReader();
+            reader.onload = function(e) {
+                db.ref('users/' + currentUser.firebaseKey).update({ photo: e.target.result })
+                    .then(() => { currentUser.photo = e.target.result; document.getElementById('dash-avatar').src = e.target.result; showToast("Photo Updated!", "success"); });
+            };
+            reader.readAsDataURL(fileInput.files[0]);
+        } else { showToast("Please select a photo first", "error"); }
+    }
+
+    function updateProfileName() {
+        const newName = document.getElementById('update-name-input').value.trim();
+        if (newName) {
+            db.ref('users/' + currentUser.firebaseKey).update({ name: newName }).then(() => {
+                currentUser.name = newName;
+                showToast("Name Updated!", "success");
+                renderUserData();
+            });
+        } else { showToast("Please enter a name", "error"); }
+    }
+
+    function copyRef() {
+        const code = document.getElementById('my-ref-code').value;
+        navigator.clipboard.writeText(code).then(() => showToast("Referral code copied!", "success")).catch(() => { showToast("Code: " + code, "info"); });
+    }
+
+    // --- ADMIN ---
+    function switchAdminTab(id) {
+        document.querySelectorAll('.admin-tab-content').forEach(t => t.classList.add('hidden'));
+        document.getElementById(id).classList.remove('hidden');
+        document.querySelectorAll('#admin-sidebar .sidebar-menu li').forEach(li => li.classList.remove('active'));
+        const activeEl = document.getElementById('atab-' + id);
+        if (activeEl) activeEl.classList.add('active');
+        if (window.innerWidth <= 768) document.getElementById('admin-sidebar').classList.remove('open');
+        if (id === 'admin-qr') { loadQRSettingsIntoAdmin(); loadAdminWANumber(); }
+        else renderAdminData();
+    }
+
+    function renderAdminData() {
+        if (!currentUser || !currentUser.isAdmin) return;
+        document.getElementById('total-users-count').innerText = usersList.length;
+        const pending = withdrawalsList.filter(w => w.status === 'Pending');
+        document.getElementById('pending-withdraw-count').innerText = pending.length;
+        const totalPayout = withdrawalsList.filter(w => w.status === 'Approved').reduce((sum, w) => sum + parseInt(w.amount || 0), 0);
+        document.getElementById('total-payout').innerText = totalPayout;
+        renderAdminOrders();
+        renderAdminUsers();
+        renderAdminWithdrawals();
+        renderAdminPackages();
+    }
+
+    function renderAdminOrders() {
+        document.getElementById('admin-orders-list').innerHTML = ordersList.map(o => `
+            <tr>
+                <td><img src="${o.proofScreenshot}" style="width:45px;height:45px;border-radius:8px;object-fit:cover;cursor:pointer;" onclick="openModal('${o.proofScreenshot}')"></td>
+                <td><strong>${o.userName}</strong></td><td>${o.packageName}</td><td>₹${o.packagePrice}</td>
+                <td><span style="padding:4px 10px;border-radius:12px;font-size:0.8rem;font-weight:bold;${o.status==='Pending'?'background:#ffeeba;color:#856404;':'background:#d4edda;color:#155724;'}">${o.status}</span></td>
+                <td>${o.date}</td>
+                <td>${o.status==='Pending'?`<button class="btn btn-success btn-sm" onclick="verifyOrder('${o.firebaseKey}')">✔ Verify</button>`:`<span style="color:green;font-weight:600;">✓ Done</span>`}</td>
+            </tr>`).join('') || `<tr><td colspan="7" style="text-align:center;color:#aaa;">No orders yet</td></tr>`;
+    }
+
+    // BUG FIX: renderAdminUsers had broken template literal with unmatched ternary
+    function renderAdminUsers() {
+        document.getElementById('admin-users-list').innerHTML = usersList.map(u => {
+            const userOrder = ordersList.find(o => o.userName === u.name);
+            const orderStatus = userOrder ? (userOrder.status === 'Verified' ? '<span style="color:green;">Verified</span>' : '<span style="color:orange;">Pending</span>') : '-';
+            return `<tr>
+                <td><img src="${u.photo||'https://picsum.photos/35'}" style="width:35px;height:35px;border-radius:50%;vertical-align:middle;margin-right:8px;" onerror="this.src='https://picsum.photos/35'"> ${u.name}</td>
+                <td>${u.package}</td><td>₹${u.balance||0}</td><td>${orderStatus}</td>
+                <td><button class="btn btn-danger btn-sm" onclick="delUser('${u.firebaseKey}')">✕ Delete</button></td>
+            </tr>`;
+        }).join('') || `<tr><td colspan="5" style="text-align:center;color:#aaa;">No users yet</td></tr>`;
+    }
+
+    function renderAdminWithdrawals() {
+        const pending = withdrawalsList.filter(w => w.status === 'Pending');
+        document.getElementById('admin-withdraw-list').innerHTML = pending.length ? pending.map(w => `
+            <tr><td>${w.userName}</td><td>₹${w.amount}</td><td>${w.details}</td><td style="color:orange;">${w.status}</td>
+            <td>
+                <button class="btn btn-success btn-sm" onclick="procWith('${w.firebaseKey}','${w.userId}','Approved')">✔ Approve</button>
+                <button class="btn btn-danger btn-sm" onclick="procWith('${w.firebaseKey}','${w.userId}','Rejected')">✕ Reject</button>
+            </td></tr>`).join('') : `<tr><td colspan="5" style="text-align:center;color:#aaa;">No pending withdrawals</td></tr>`;
+    }
+
+    function renderAdminPackages() {
+        document.getElementById('admin-pkg-list').innerHTML = packagesList.map(p => `
+            <tr>
+                <td><img src="${p.image}" style="width:50px;height:50px;object-fit:cover;border-radius:8px;" onerror="this.src='https://picsum.photos/50'"></td>
+                <td>${p.name}</td><td>₹${p.price}</td>
+                <td><span style="background:rgba(0,184,148,0.15);color:#00b894;padding:3px 10px;border-radius:20px;font-weight:600;">${p.commission||10}%</span></td>
+                <td style="max-width:200px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">${p.description||'-'}</td>
+                <td><button class="btn btn-danger btn-sm" onclick="delPackage('${p.firebaseKey}')">Delete</button></td>
+            </tr>`).join('') || `<tr><td colspan="6" style="text-align:center;color:#aaa;">No packages yet</td></tr>`;
+    }
+
+    function verifyOrder(orderKey) {
+        if (!confirm("Is order ko verify karo? Commission referrer ko automatically milega.")) return;
+        const order = ordersList.find(o => o.firebaseKey === orderKey);
+        if (!order) { showToast("Order nahi mila", "error"); return; }
+
+        db.ref('orders/' + orderKey).update({ status: 'Verified' }).then(() => {
+            // Find the user who placed this order
+            const buyer = usersList.find(u => u.name === order.userName || u.email === order.userEmail);
+            if (buyer && buyer.refBy) {
+                // Find the referrer
+                const referrer = usersList.find(u => u.refCode === buyer.refBy);
+                if (referrer) {
+                    // Find commission % from packages
+                    const pkg = packagesList.find(p => p.name === order.packageName);
+                    const commPct = parseInt((pkg && pkg.commission) ? pkg.commission : 10);
+                    const commission = Math.floor(parseInt(order.packagePrice || 0) * commPct / 100);
+                    if (commission > 0) {
+                        const newBal = parseInt(referrer.balance || 0) + commission;
+                        db.ref('users/' + referrer.firebaseKey).update({ balance: newBal });
+                        db.ref('transactions').push({
+                            userId: referrer.firebaseKey,
+                            amount: commission,
+                            type: 'Commission (' + commPct + '%) - ' + order.packageName,
+                            date: new Date().toLocaleDateString(),
+                            sourceUser: order.userName,
+                            orderId: orderKey
+                        });
+                        showToast("✅ Order verified! ₹" + commission + " commission " + referrer.name + " ko mili!", "success");
+                    } else {
+                        showToast("✅ Order Verified!", "success");
+                    }
+                } else {
+                    showToast("✅ Order Verified! (Koi referrer nahi tha)", "success");
+                }
+            } else {
+                showToast("✅ Order Verified! (Koi referral nahi tha)", "success");
+            }
+            renderAdminOrders();
+            renderAdminData();
+        });
+    }
+
+    function delUser(key) { if (confirm("Delete this user?")) db.ref('users/' + key).remove(); }
+    function delPackage(key) { if (confirm("Delete this package?")) db.ref('packages/' + key).remove(); }
+
+    function procWith(wKey, uKey, status) {
+        db.ref('withdrawals/' + wKey).update({ status }).then(() => {
+            if (status === 'Rejected') {
+                const user = usersList.find(u => u.firebaseKey === uKey);
+                const wObj = withdrawalsList.find(w => w.firebaseKey === wKey);
+                if (user && wObj) {
+                    db.ref('users/' + uKey).update({ balance: parseInt(user.balance || 0) + parseInt(wObj.amount || 0) });
+                }
+            }
+            showToast(`Withdrawal ${status}!`, status === 'Approved' ? 'success' : 'error');
+            renderAdminData();
+        });
+    }
+
+    function addNewPackage() {
+        const n = document.getElementById('new-pkg-name').value.trim();
+        const p = document.getElementById('new-pkg-price').value.trim();
+        const d = document.getElementById('new-pkg-desc').value.trim();
+        const comm = document.getElementById('new-pkg-commission').value.trim() || '10';
+        const f = document.getElementById('new-pkg-image');
+        if (!n || !p) { showToast("Package name and price are required", "error"); return; }
+        if (!f.files || f.files.length === 0) { showToast("Please upload a package image", "error"); return; }
+        const reader = new FileReader();
+        reader.onload = function(e) {
+            db.ref('packages').push({ name: n, price: p, description: d, commission: comm, image: e.target.result }).then(() => {
+                showToast("Package Added!", "success");
+                document.getElementById('new-pkg-name').value = '';
+                document.getElementById('new-pkg-price').value = '';
+                document.getElementById('new-pkg-price').value = '';
+                document.getElementById('new-pkg-commission').value = '';
+                document.getElementById('new-pkg-desc').value = '';
+                f.value = '';
+            });
+        };
+        reader.readAsDataURL(f.files[0]);
+    }
+
+    // ============================================================
+    // QR PAYMENT SETTINGS
+    // ============================================================
+    function previewAdminQR(event) {
+        const file = event.target.files[0];
+        if (!file) return;
+        const reader = new FileReader();
+        reader.onload = function(e) {
+            document.getElementById('qr-placeholder-icon').style.display = 'none';
+            const img = document.getElementById('admin-qr-img');
+            img.src = e.target.result;
+            img.style.display = 'block';
+        };
+        reader.readAsDataURL(file);
+    }
+
+    function saveAdminWA() {
+        const num = document.getElementById('admin-wa-number').value.trim().replace(/[^0-9]/g,'');
+        if (!num || num.length < 10) { showToast("Valid number daalo (country code ke saath)", "error"); return; }
+        db.ref('settings/whatsapp').set({ number: num }).then(() => {
+            showToast("WhatsApp number save ho gaya!", "success");
+            // Update floating button
+            const fl = document.getElementById('float-wa-link');
+            if (fl) fl.href = 'https://wa.me/' + num + '?text=Hi%20Smart%20Growthhh%20Support!';
+        });
+    }
+
+    function loadAdminWANumber() {
+        db.ref('settings/whatsapp').once('value', snap => {
+            const d = snap.val();
+            const el = document.getElementById('admin-wa-number');
+            if (el && d && d.number) el.value = d.number;
+        });
+    }
+
+    function saveQRSettings() {
+        const method = document.getElementById('qr-method-input').value.trim();
+        const number = document.getElementById('qr-number-input').value.trim();
+        const holder = document.getElementById('qr-holder-input').value.trim();
+        const instructions = document.getElementById('qr-instructions-input').value.trim();
+        const imgEl = document.getElementById('admin-qr-img');
+        if (!method || !number) { showToast('Payment method aur number zaroori hain!', 'error'); return; }
+        const qrData = { method, number, holder, instructions, image: imgEl.src || '' };
+        db.ref('settings/qr').set(qrData).then(() => {
+            document.getElementById('qr-method-preview').textContent = method;
+            document.getElementById('qr-number-preview').textContent = number;
+            document.getElementById('qr-holder-preview').textContent = holder;
+            showToast('QR Settings save ho gayi!', 'success');
+        });
+    }
+
+    // Load QR on admin tab open
+    function loadQRSettingsIntoAdmin() {
+        db.ref('settings/qr').once('value', snap => {
+            const d = snap.val();
+            if (!d) return;
+            document.getElementById('qr-method-input').value = d.method || '';
+            document.getElementById('qr-number-input').value = d.number || '';
+            document.getElementById('qr-holder-input').value = d.holder || '';
+            document.getElementById('qr-instructions-input').value = d.instructions || '';
+            document.getElementById('qr-method-preview').textContent = d.method || '';
+            document.getElementById('qr-number-preview').textContent = d.number || '';
+            document.getElementById('qr-holder-preview').textContent = d.holder || '';
+            if (d.image) {
+                document.getElementById('qr-placeholder-icon').style.display = 'none';
+                const img = document.getElementById('admin-qr-img');
+                img.src = d.image;
+                img.style.display = 'block';
+            }
+        });
+    }
+
+    // Show QR on registration payment step
+    function loadQRForReg() {
+        db.ref('settings/qr').once('value', snap => {
+            const d = snap.val();
+            if (!d) return;
+            document.getElementById('reg-pay-method-label').textContent = d.method || 'Payment';
+            document.getElementById('reg-qr-number').textContent = d.number || '';
+            document.getElementById('reg-qr-holder').textContent = d.holder || '';
+            document.getElementById('reg-qr-instructions').textContent = d.instructions || '';
+            if (d.image) {
+                document.getElementById('reg-qr-icon').style.display = 'none';
+                const img = document.getElementById('reg-qr-img');
+                img.src = d.image;
+                img.style.display = 'block';
+            }
+        });
+    }
+
+    // ============================================================
+    // AFFILIATE LINKS
+    // ============================================================
+    function renderAffiliateLinks() {
+        if (!currentUser) return;
+        const box = document.getElementById('affiliate-links-box');
+        if (!box) return;
+        if (!packagesList.length) {
+            box.innerHTML = '<div style="color:#aaa;font-size:0.9rem;text-align:center;">Koi package available nahi hai abhi.</div>';
+            return;
+        }
+        const refCode = currentUser.refCode || '';
+        const baseUrl = window.location.href.split('?')[0];
+        box.innerHTML = packagesList.map(p => {
+            const affLink = baseUrl + '?ref=' + encodeURIComponent(refCode) + '&pkg=' + encodeURIComponent(p.name);
+            const commPct = p.commission || 10;
+            const commAmt = Math.floor(parseInt(p.price) * parseInt(commPct) / 100);
+            return `<div style="background:rgba(142,68,173,0.04); border:1px solid rgba(142,68,173,0.15); border-radius:12px; padding:14px; margin-bottom:12px;">
+                <div style="display:flex; align-items:center; gap:10px; margin-bottom:8px; flex-wrap:wrap;">
+                    <img src="${p.image||'https://picsum.photos/40'}" style="width:36px;height:36px;border-radius:8px;object-fit:cover;" onerror="this.src='https://picsum.photos/40'">
+                    <strong>${p.name}</strong>
+                    <span style="background:linear-gradient(135deg,var(--primary-color),var(--primary-dark));color:white;padding:3px 10px;border-radius:20px;font-size:0.75rem;">₹${p.price}</span>
+                    <span style="background:#00b89420;color:#00b894;padding:3px 10px;border-radius:20px;font-size:0.75rem;font-weight:600;">${commPct}% Commission = ₹${commAmt}</span>
+                </div>
+                <div style="display:flex; gap:8px; align-items:center; background:white; border-radius:8px; padding:8px 12px; border:1px solid #eee; flex-wrap:wrap;">
+                    <input id="aff-input-${p.id||p.name.replace(/\s/g,'_')}" type="text" value="${affLink}" readonly style="flex:1; border:none; font-size:0.78rem; color:#555; background:transparent; min-width:200px; outline:none;">
+                    <button class="btn btn-primary btn-sm" onclick="copyAffLink(this, 'aff-input-${p.id||p.name.replace(/\s/g,'_')}')"><i class="fas fa-copy"></i> Copy</button>
+                    <button class="btn btn-success btn-sm" data-walink="${encodeURIComponent('Join Smart Growthhh aur \u20B9'+p.price+' me '+p.name+' package lo! Link: '+affLink)}" onclick="shareWA(this)"><i class="fab fa-whatsapp"></i> Share</button>
+                </div>
+            </div>`;
+        }).join('');
+    }
+
+    function copyAffLink(btn, inputId) {
+        const input = document.getElementById(inputId);
+        const link = input ? input.value : '';
+        if (!link) return;
+        // Try modern clipboard API first, fallback to execCommand for local files
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+            navigator.clipboard.writeText(link)
+                .then(() => { btn.innerHTML = '<i class="fas fa-check"></i> Copied!'; setTimeout(() => btn.innerHTML = '<i class="fas fa-copy"></i> Copy', 2000); showToast('Affiliate link copy ho gayi!', 'success'); })
+                .catch(() => fallbackCopy(btn, input, link));
+        } else {
+            fallbackCopy(btn, input, link);
+        }
+    }
+
+    function fallbackCopy(btn, input, link) {
+        try {
+            input.select();
+            input.setSelectionRange(0, 99999);
+            document.execCommand('copy');
+            btn.innerHTML = '<i class="fas fa-check"></i> Copied!';
+            setTimeout(() => btn.innerHTML = '<i class="fas fa-copy"></i> Copy', 2000);
+            showToast('Affiliate link copy ho gayi!', 'success');
+        } catch(e) {
+            showToast('Link: ' + link, 'info');
+        }
+    }
+
+    function shareWA(btn) {
+        const encodedText = btn.getAttribute('data-walink');
+        const waUrl = 'https://wa.me/?text=' + encodedText;
+        window.open(waUrl, '_blank');
+    }
+
+    // Handle ?ref= in URL auto-fill on registration
+    window.addEventListener('DOMContentLoaded', () => {
+        const params = new URLSearchParams(window.location.search);
+        const ref = params.get('ref');
+        const pkg = params.get('pkg');
+        if (ref) {
+            const refInput = document.getElementById('reg-ref');
+            if (refInput) { refInput.value = ref; }
+            showAuth('register');
+        }
+        if (pkg) {
+            const found = packagesList.find(p => p.name === pkg);
+            if (found) setTimeout(() => selectPackageForReg(found), 1500);
+        }
+    });
+
+    function showToast(msg, type) {
+        const t = document.createElement('div');
+        t.className = 'toast';
+        t.innerText = msg;
+        const colors = { error: '#ff7675', success: '#00b894', info: '#0984e3' };
+        t.style.borderLeftColor = colors[type] || colors.info;
+        document.getElementById('toast-container').appendChild(t);
+        setTimeout(() => t.remove(), 3500);
+    }
+</script>
+<!-- Floating WhatsApp Button -->
+<style>
+.float-wa { position:fixed; bottom:24px; right:20px; z-index:5000; background:#25D366; color:white; width:56px; height:56px; border-radius:50%; display:flex; align-items:center; justify-content:center; font-size:1.6rem; box-shadow:0 4px 20px rgba(37,211,102,0.5); text-decoration:none; transition:all 0.3s; animation:waPulse 2s infinite; }
+.float-wa:hover { transform:scale(1.1); box-shadow:0 6px 28px rgba(37,211,102,0.7); }
+@keyframes waPulse { 0%,100%{box-shadow:0 4px 20px rgba(37,211,102,0.5);} 50%{box-shadow:0 4px 30px rgba(37,211,102,0.8), 0 0 0 8px rgba(37,211,102,0.15);} }
+</style>
+<a id="float-wa-link" href="https://wa.me/923001234567?text=Hi%20Smart%20Growthhh%20Support!" target="_blank" class="float-wa" title="WhatsApp Support">
+    <i class="fab fa-whatsapp"></i>
+</a>
+</body>
+</html>
